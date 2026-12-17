@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>PublicPixels</title>
+  <title>Seungjin Jung</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
@@ -71,12 +72,19 @@
 
   <section id="section1" class="clickable-section snap"
     onclick="if(lightHidden) location.href='about/'">
-    <h2>Inside PublicPixels</h2>
+    <h2>Meet My Digital Self</h2>
     <p class="subtitle">share my data</p>
 
-    <!-- ▼ 바코드/QR 고정 배치 -->
-    <div class="code-stamp" onclick="event.stopPropagation()">
-      <img src="front/barcode.png" alt="Still, Life goes on">
+    <div class="world-clock">
+      <div class="clock-row">
+        <span class="clock-city">NEW YORK</span>
+        <span id="ny-time" class="clock-time"></span>
+      </div>
+
+      <div class="clock-row">
+        <span class="clock-city">SEOUL</span>
+        <span id="seoul-time" class="clock-time"></span>
+      </div>
     </div>
   </section>
 
@@ -141,31 +149,66 @@
   </section>
 
   <section id="contact">
-    <div class="contact-columns">
-      <div class="contact-left">
-        <h2>Contact</h2>
-        <p>Let the pixels carry your message</p>
-        <p><i class="fas fa-envelope"></i> <a href="mailto:sjung220@pratt.edu">sjung220@pratt.edu</a></p>
-        <p><i class="fab fa-instagram"></i> <a href="https://instagram.com/publicpixels.studio" target="_blank">publicpixels.studio</a></p>
-        <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/jungsj27" target="_blank">JJ Seungjin Jung</a></p>
-      </div>
-      <div class="contact-right">
-        <h2>More About Me</h2>
-        <p>Based in Brooklyn, NY</p>
-        <p><a href="front/Resume_Seungjin_Jung.pdf" target="_blank">Download CV</a></p>
-        <p><button class="subscribe-btn" onclick="openPopup()">Subscribe Newsletter</button></p>
-      </div>
-    </div>
+<div class="contact-columns">
+  <div class="contact-left">
+    <h2>Contact</h2>
+
+    <p>
+      <button type="button" class="subscribe-btn" onclick="openPopup()">
+        Subscribe to the Newsletter
+      </button>
+    </p>
+
+    <p>
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+      <a href="mailto:sjung220@pratt.edu">sjung220@pratt.edu</a>
+    </p>
+
+    <p>
+      <i class="fab fa-instagram" aria-hidden="true"></i>
+      <a href="https://www.instagram.com/jungsj27/" target="_blank" rel="noopener">
+        jungsj27
+      </a>
+    </p>
+
+    <p>
+      <i class="fab fa-linkedin" aria-hidden="true"></i>
+      <a href="https://www.linkedin.com/in/jungsj27" target="_blank" rel="noopener">
+        Seungjin Jung
+      </a>
+    </p>
+  </div>
+
+  <div class="contact-right">
+    <h2>About</h2>
+
+    <p>
+      Designer behind
+      <a href="https://publicpixels.studio/" target="_blank" rel="noopener">PublicPixels</a>
+    </p>
+
+    <p>Based in NYC and Seoul</p>
+
+    <p>
+      <a href="/front/Resume_Seungjin_Jung.pdf" download>Download CV</a>
+    </p>
+
+    <p>
+      <a href="/front/Portfolio_Seungjin_Jung.pdf" target="_blank" rel="noopener">
+        View Portfolio (PDF)
+      </a>
+    </p>
+  </div>
+</div>
 
     <div class="contact-footer">
       <p class="last-touched">
           <span>
-          Hand-coded in HTML/CSS/JS | Last touched: April 2026
+          Hand-coded in HTML/CSS/JS | Last touched: December 2026
         </span>
       </p>
       <p class="copyright">© Seungjin Jung. All rights reserved.</p>
-      <p class="inspired-note"> Inspired by the visual language of Prada’s homepage (not affiliated).</p>
-
+      <p class="inspired-note">An archive of works, experiments, and things in progress.</p>
     </div>
   </section>
 
@@ -190,10 +233,42 @@
   <script src="front/script.js"></script>
 
   <!-- ⭐ MUST COME AFTER headerLoader -->
-  <script type="module" src="/front/search.js"></script>
   <script type="module" src="pixelshop/section3.js" defer></script>
   <script type="module" src="studiolog/section4.js" defer></script>
   <script src="highlight/ambient-moths.js"></script>
+
+<script>
+  const nyClock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'America/New_York',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  });
+
+  const seoulClock = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Seoul',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  });
+
+  function updateClocks() {
+    const now = new Date();
+
+    document.getElementById('ny-time').textContent =
+      nyClock.format(now);
+
+    document.getElementById('seoul-time').textContent =
+      seoulClock.format(now);
+  }
+
+  updateClocks();
+  setInterval(updateClocks, 1000);
+</script>
+
+
 </body>
 </html>
 

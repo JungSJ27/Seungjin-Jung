@@ -19,11 +19,17 @@
   box-sizing: border-box;
 }
 
-html, body{
-  font-family: "Inter", "Pretendard", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+html, body {
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  font-weight: 400;
   color: #333;
   line-height: 1.5;
+  letter-spacing: -0.01em;
   background: #fff;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
 }
 
 #ambient-moths, #overlay{ background: transparent; }
@@ -68,61 +74,132 @@ section:first-of-type {
   font-size: 0.9rem;
   font-weight: 400;
   color: rgba(0, 0, 0, 0.7);
-  margin-bottom: 1px;
+  margin-bottom: 1.2px;
   letter-spacing: 0.02em;
 }
 
 #section1 .subtitle {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: rgba(0, 0, 0, 0.6);
   margin-top: -2px;
   line-height: 1.0;
 }
-/* 바코드 블록 */
-#section1 .code-stamp {
+/* ===== World Clock ===== */
+
+#section1 {
+  position: relative;
+}
+
+.world-clock {
   position: absolute;
-  left: 50px;
-  bottom: 27px;
+  bottom: 28px;
+  left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: rgba(0, 0, 0, 0.8);
+  font-family: "Pretendard Variable", sans-serif;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+}
+
+/* 도시명과 시간 정렬 */
+.clock-row {
+  display: grid;
+  grid-template-columns: 85px auto;
+  column-gap: 15px;
+  align-items: center;
+}
+
+/* 도시명 */
+.clock-city {
   display: flex;
   align-items: center;
-  gap: 8px;
-  z-index: 5;
-  pointer-events: auto;
-  user-select: none;
+  gap: 13px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-/* 바코드 이미지 — ✨강한 블렌드 모드 적용 */
-#section1 .code-stamp img {
-  width: 270px;
-  height: auto;
+/* 네온 그린 LED */
+.clock-city::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #00f58a;
 
-  /* === 원하는 느낌 선택 === */
+  box-shadow:
+    0 0 3px rgba(0, 255, 140, 0.95),
+    0 0 7px rgba(0, 255, 140, 0.65),
+    0 0 13px rgba(0, 255, 140, 0.35);
 
-  /* option A: 오버레이 */
-  /* mix-blend-mode: overlay; */
-
-  /* option B: linear burn 느낌의 강한 대비 */
-  mix-blend-mode: multiply;
-
-  /* option C: 다크하고 선명한 burn 느낌 */
-  /* mix-blend-mode: multiply; */
-
-  image-rendering: pixelated;
-  opacity: 0.92;
-  transition: opacity 0.2s ease;
+  animation: clockGlow 3.5s ease-in-out infinite;
 }
 
-#section1 .code-stamp:hover img {
-  opacity: 1;
+/* 시간 */
+.clock-time {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 은은하게 빛나는 네온 효과 */
+@keyframes clockGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 3px rgba(0, 255, 140, 0.85),
+      0 0 6px rgba(0, 255, 140, 0.5),
+      0 0 10px rgba(0, 255, 140, 0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 4px rgba(0, 255, 140, 1),
+      0 0 9px rgba(0, 255, 140, 0.75),
+      0 0 16px rgba(0, 255, 140, 0.4);
+  }
 }
 
 /* 모바일 */
-@media (max-width: 600px) {
-  #section1 .code-caption { display: none; }
+@media (max-width: 900px) {
+  .world-clock {
+    left: 20px;
+    bottom: 22px;
+    gap: 3px;
+  }
+
+  .clock-row {
+    grid-template-columns: 75px auto;
+    column-gap: 10px;
+  }
+
+  .clock-city {
+    font-size: 10px;
+    gap: 7px;
+  }
+
+  .clock-city::before {
+    width: 5px;
+    height: 5px;
+  }
+
+  .clock-time {
+    font-size: 12px;
+  }
 }
 
-
-
+/* 모션 최소화 설정 대응 */
+@media (prefers-reduced-motion: reduce) {
+  .clock-city::before {
+    animation: none;
+  }
+}
 /* ===========================
    ✨ Contact Section
    =========================== */
@@ -138,13 +215,13 @@ section:first-of-type {
 }
 
 #contact h2 {
-  font-size: 0.6rem; 
+  font-size: 0.7rem; 
   margin-bottom: 10px;
 }
 
 #contact p,
 #contact a {
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   color: rgba(0, 0, 0, 0.7);
   text-decoration: none;
   margin: 0;
@@ -186,7 +263,7 @@ section:first-of-type {
 #contact .contact-right p,
 #contact .contact-right a,
 #contact .subscribe-btn {
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   color: rgba(0, 0, 0, 0.7);
   line-height: 1.8;
   letter-spacing: 0.03em;

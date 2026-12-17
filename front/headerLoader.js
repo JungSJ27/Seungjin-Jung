@@ -58,17 +58,28 @@ function hardenHeaderIcons() {
 }
 
    // 검색 패널 모듈 로더
-  async function loadSearchPanel(){
-    try {
-      // 스타일 보장
-      ensureCSS("/front/search.css");
-      // 모듈 로드
-      const mod = await import("/front/search.js");
-      if (mod?.ensureSearchPanel) mod.ensureSearchPanel();
-    } catch (e) {
-      console.error("Search panel boot failed:", e);
+async function loadSearchPanel() {
+  const root = location.pathname.startsWith("/PublicPixels/")
+    ? "/PublicPixels"
+    : "";
+
+  window.SEARCH_SOURCES = [
+    `${root}/archive/artworks.json`,
+    `${root}/pixelshop/shop.json`,
+    `${root}/studiolog/current.data.json`
+  ];
+
+  try {
+    ensureCSS(`${root}/front/search.css`);
+
+    const mod = await import(`${root}/front/search.js`);
+    if (typeof mod.ensureSearchPanel === "function") {
+      await mod.ensureSearchPanel();
     }
+  } catch (error) {
+    console.error("Search panel boot failed:", error);
   }
+}
 
   // ---------- search bar ----------
 function setupSearchBar() {

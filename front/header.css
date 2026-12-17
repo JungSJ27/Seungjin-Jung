@@ -1,271 +1,291 @@
-/* ===========================
-   Header (Front/header.css) — clean & mobile-tuned
-   =========================== */
+/* front/header.css */
 
-/* ---- 1) 헤더: 최상단 ---- */
-header{
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  padding:8px 20px 7px;           /* 슬림화 */
-  padding-right:38px;         /* 우측 아이콘 여유 */
-  background:#fff;
-  color:rgba(0,0,0,.9);
-  position:fixed; top:0; left:0;
-  z-index:1400;
-  box-shadow:0 1px 2px rgba(0,0,0,.04);
+:root {
+  --bag-size: 20px;
+  --search-size: 20px;
 }
 
-/* ---- 2) 로고 ---- */
-.logo{ display:flex; align-items:flex-end; gap:.3rem; }
-.logo a{ text-decoration:none; color:inherit; }
-
-.logo-brand{
-  font-size:1.5rem;
-  font-weight:650;
-  color:rgba(0,0,0,.75);
-  line-height:1.1;
-  letter-spacing:-0.02em;
+/* 헤더 */
+header {
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1400;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 38px 10px 30px;
+  background: #fff;
+  color: rgba(0, 0, 0, .9);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
 }
 
-.logo-roman{
-  font-size:.75rem;
-  margin-left:.6rem;
-  padding-bottom:7px;
-  color:rgba(0,0,0,.6);
-  line-height:1;
-  letter-spacing:0;
+/* 로고와 메뉴 */
+header > .left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 25px;
 }
 
-.logo-korean{
-  font-size:.75rem;
-  font-weight:400;
-  color:rgba(0,0,0,.55);
-  margin-left:.25rem;
-  padding:0;
-  padding-bottom:7px;
-  transform:translateY(1px);
-  line-height:1;
-  letter-spacing:0;
+header > .left > .logo {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+}
+
+header .logo > a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-brand-img {
+  display: block;
+  width: 130px;
+  height: auto;
+}
+
+header > .left > .main-nav {
+  display: flex !important;
+  position: static !important;
+  inset: auto;
+  transform: none !important;
+  translate: none;
+  width: auto !important;
+  margin: 0 !important;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: .8rem;
+}
+
+header > .left > .main-nav > a {
+  position: relative;
+  padding: 0 18px;
+  color: rgba(0, 0, 0, .75);
+  text-decoration: none;
 }
 
 
-
-/* ---- 3) 우측 액션(돋보기/쇼핑백) ---- */
-/* 아이콘 사이즈 토큰 */
-:root{
-  --bag-size:20px;          /* 쇼핑백(데스크톱 기준) */
-  --search-size:20px;       /* 돋보기(데스크톱 기준) */
+header > .left > .main-nav > a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 8px;
+  background: rgba(0, 0, 0, .3);
+  transform: translateY(-50%);
 }
 
-.actions{ display:flex; align-items:center; gap:16px; color:inherit; } /* currentColor 상속 */
-.search-icon,.shop-toggle{
-  cursor:pointer; display:flex; align-items:center; justify-content:center;
-  width:40px; height:28px; padding:0; color:inherit;
+/* 쇼핑백과 검색 */
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 16px;
+  color: inherit;
 }
 
-/* SVG는 currentColor로 칠하기 */
-.search-icon svg, .search-icon svg *,
-.shop-toggle .ic-bag, .shop-toggle .ic-bag *{
+.search-icon,
+.shop-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: rgba(0, 0, 0, .8);
+  cursor: pointer;
+}
+
+.shop-toggle {
+  width: 40px;
+  height: 28px;
+}
+
+.search-icon {
+  width: 19px;
+  height: 19px;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.search-icon svg,
+.search-icon svg *,
+.shop-toggle .ic-bag,
+.shop-toggle .ic-bag * {
   fill: none;
   stroke: currentColor;
   vector-effect: non-scaling-stroke;
 }
 
-/* 컨테이너 프레임 */
-.search-icon{
-  pointer-events:auto;
-  cursor:pointer;
-  display:inline-flex; align-items:center; justify-content:center;
-  width:19px; height:19px;
-  color:rgba(0,0,0,.8);
-  -webkit-tap-highlight-color:transparent;
-}
-
-/* SVG 픽셀 고정 */
-.search-icon svg{
+.search-icon svg {
+  display: block;
   width: var(--search-size);
   height: var(--search-size);
-  display:block;
-  stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
   transform: translateY(-1.4px);
 }
 
-/* ✅ 자식만 이벤트 차단 (svg 자체는 허용) */
-.search-icon svg *{ pointer-events:none; }
-
-/* 실제 아이콘 크기 */
-.ic-bag{ width:var(--bag-size); height:var(--bag-size); display:block; }
-/* (선택) 쇼핑백 가로비율 살짝 넓히기 */
-.shop-toggle .ic-bag g{ transform:scaleX(1.25); transform-origin:45% 45%; }
-
-.actions .shop-toggle { color: rgba(0,0,0,.8); } /* ← 여기를 원하는 진하기로 */
-
-
-/* ---- 5) Cart drawer (카트 = 1300) ---- */
-
-/* keep utility if you use it elsewhere */
-.hidden{ display:none !important; }
-
-
-/* header+body styles (keep your look) */
-.cart__head, .cart__header{
-  display:flex; align-items:center; justify-content:space-between;
-  padding:14px 16px; border-bottom:1px solid rgba(0,0,0,.08);
+.search-icon svg * {
+  pointer-events: none;
 }
-.cart__title{ font-size:1rem; font-weight:600; margin:0; }
-.cart__close{ border:none; background:transparent; font-size:1.4rem; line-height:1; cursor:pointer; color:rgba(0,0,0,.55); }
-.cart__body{ padding:14px 16px; overflow:auto; flex:1 1 auto; }
-.cart__empty{ font-size:.9rem; color:rgba(0,0,0,.5); }
 
-/* optional: list container */
-.cart__list{ display:block; }
+.ic-bag {
+  display: block;
+  width: var(--bag-size);
+  height: var(--bag-size);
+}
 
+.shop-toggle .ic-bag g {
+  transform: scaleX(1.25);
+  transform-origin: 45% 45%;
+}
 
-/* ===== Mobile search tuning (iOS zoom fix) ===== */
-@media (max-width:430px){
-  header{
-    /* 기존 padding-right: 38px → 더 타이트하게 */
+/* 카트 */
+.hidden {
+  display: none !important;
+}
+
+.cart__head,
+.cart__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+
+.cart__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cart__close {
+  border: none;
+  background: transparent;
+  color: rgba(0, 0, 0, .55);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart__body {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 14px 16px;
+}
+
+.cart__empty {
+  color: rgba(0, 0, 0, .5);
+  font-size: .9rem;
+}
+
+.cart__list {
+  display: block;
+}
+
+/* 좁은 화면 */
+@media (max-width: 640px) {
+  .logo-brand-img {
+    width: 120px;
+  }
+
+  header > .left {
+    gap: 10px;
+  }
+
+  header > .left > .main-nav > a {
+    padding-inline: 6px;
+  }
+}
+
+/* 모바일 검색 */
+@media (max-width: 430px) {
+  :root {
+    --bag-size: 24px;
+    --search-size: 22.5px;
+  }
+
+  header {
     padding-right: 13px !important;
   }
 
-    /* 모바일에서 메뉴 숨기기 */
-  .main-nav{
-    display:none !important;
-  }
-  
-  /* 토큰 업사이즈 */
-  :root{
-    --bag-size: 24px;        /* 쇼핑백 아이콘 크기 */
-    --search-size: 22.5px;     /* 돋보기 아이콘 크기 */
+  header > .left > .main-nav {
+    display: none !important;
   }
 
-  /* 아이콘 사이 간격 살짝 줄이기 */
-  .actions{ gap: 12px; }
-
-  /* 바 자체 간격 살짝 컴팩트 */
-  #search-bar{
-    padding: 14px 14px 6px;
+  .actions {
+    gap: 12px;
   }
 
-  /* 터치 타겟 넉넉하게(모바일 전용) */
-  .actions .search-icon{ width: 34px; height: 34px; }
-  .actions .shop-toggle{ width: 34px; height: 34px; }
+  .actions .search-icon,
+  .actions .shop-toggle {
+    width: 34px;
+    height: 34px;
+  }
 
-  /* 실제 아이콘 크기 덮어쓰기: 토큰 강제 적용 */
-  .search-icon svg{
+  .search-icon svg {
     width: var(--search-size) !important;
     height: var(--search-size) !important;
-    stroke-width: 1.6;
     transform: translateY(-1.5px);
   }
-  .shop-toggle .ic-bag{
+
+  .shop-toggle .ic-bag {
     width: var(--bag-size) !important;
     height: var(--bag-size) !important;
   }
 
-  /* iOS 확대 방지: font-size >= 16px */
-  #search-input{
-    height: 40px;
-    font-size: 16px;
-    line-height: 1.2;
-    padding: 10px 34px 6px 12px;
-    border-radius: 2px;
+  #search-bar {
+    padding: 14px 14px 6px;
   }
 
-  /* placeholder도 16px로 동기화 */
-  #search-input::placeholder { font-size: inherit; }
-
-  /* 높이 균형 */
-  #search-input{
+  #search-input {
     height: 40px;
     padding: 8px 34px 8px 12px;
     border-radius: 2px;
+    font-size: 16px;
+    line-height: 1.2;
   }
 
-  /* X 버튼 크기/위치 */
-  .clear-btn{
+  #search-input::placeholder {
+    font-size: inherit;
+  }
+
+  .clear-btn {
     right: 8px;
     font-size: 19px;
   }
 
-  /* 결과영역 여백/그리드 */
-  #search-results{
-    padding: 8px 4px 10px;
+  #search-results {
     margin-top: 10px;
+    padding: 8px 4px 10px;
   }
-  .search-results-grid{
+
+  .search-results-grid {
     grid-template-columns: 1fr;
     gap: 3px;
   }
-  .recommend-item{
+
+  .recommend-item {
     padding: 8px 10px;
     font-size: 12px;
     line-height: 1.25;
-    letter-spacing: -0.01em;
+    letter-spacing: -.01em;
   }
 
-  /* 이미지 카드 결과가 있다면 2열 */
-  .search-results-images{
+  .search-results-images {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     max-height: 50vh;
   }
-  .card-title{
+
+  .card-title {
     font-size: 12px;
   }
-
-  /* 모바일에서 보조 로고 텍스트 숨김 */
-  .logo-roman,
-  .logo-korean{
-    display: none !important;
-  }
-}
-header{
-  align-items:center;
-}
-
-.left{
-  display:flex;
-  align-items:baseline;
-  gap:30px;
-}
-
-/* Navigation */
-.main-nav{
-  display:flex;
-  align-items:center;
-  font-size:.8rem;
-}
-
-/* 메뉴 텍스트 */
-.main-nav a{
-  text-decoration:none;
-  color:rgba(0,0,0,.75);
-  padding:0 18px;
-  position:relative;
-}
-
-
-
-/* | 구분선 */
-.main-nav a::before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:50%;
-  transform:translateY(-50%);
-  height:8px; /* ← 여기서 높이 조절 */
-  width:1px;
-  background:rgba(0,0,0,.3);
-}
-
-/* About 앞에도 | 나오게 */
-.main-nav a:first-child::before{
-  display:block;
 }
