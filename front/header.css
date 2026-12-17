@@ -362,7 +362,7 @@ header :is(.shop-toggle, .search-icon):hover {
 
   /* 플로팅 메뉴 위치 */
   .sj-float {
-    --menu-radius: 12px;
+    --menu-radius: 100px;
 
     position: fixed;
     right: 20px;
@@ -374,7 +374,7 @@ header :is(.shop-toggle, .search-icon):hover {
     font-weight: 400;
   }
 
-  /* 반투명 유리 효과 */
+  /* 공통 유리 효과 */
   .sj-float .sj-toggle,
   .sj-float .sj-links a {
     box-sizing: border-box;
@@ -382,103 +382,156 @@ header :is(.shop-toggle, .search-icon):hover {
     place-items: center;
     margin: 0;
     padding: 0;
-    border: 1px solid rgba(255,255,255,.55);
-    background: rgba(255,255,255,.65);
-    color: #181818;
-    box-shadow: 0 3px 15px rgba(0,0,0,.12);
 
-    -webkit-backdrop-filter: blur(17px) saturate(125%);
-    backdrop-filter: blur(17px) saturate(125%);
+    border: 0.8px solid rgba(255, 255, 255, .48);
+    color: #181818;
+
+    box-shadow:
+      0 3px 14px rgba(0, 0, 0, .08),
+      inset 0 1px 1px rgba(255, 255, 255, .35);
+
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
 
     text-decoration: none;
     font: inherit;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+
+    transition:
+      background-color .25s ease,
+      scale .2s ease;
   }
 
   /* 원형 햄버거 버튼 */
   .sj-float .sj-toggle {
     appearance: none;
+    -webkit-appearance: none;
+    position: relative;
     width: 46px;
     height: 46px;
     border-radius: 50%;
+
+    /* 원형 버튼 투명도 */
+    background: rgba(255, 255, 255, .2);
   }
 
-  /* 햄버거 두 줄 */
+  /* 햄버거 기본 선 */
   .sj-toggle::before,
   .sj-toggle::after {
     content: "";
-    grid-area: 1 / 1;
-    width: 18px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
     height: 1.5px;
+    border-radius: 2px;
     background: currentColor;
-    transform: translateY(-3px);
-    transition: transform .22s ease;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+      transform .28s ease,
+      box-shadow .22s ease,
+      opacity .2s ease;
+  }
+
+  /* 햄버거 위아래 선 추가 */
+  .sj-toggle::before {
+    box-shadow:
+      0 -6px 0 currentColor,
+      0 6px 0 currentColor;
   }
 
   .sj-toggle::after {
-    transform: translateY(3px);
+    opacity: 0;
   }
 
-  /* 열렸을 때 X로 변경 */
+  /* 메뉴 열렸을 때 X로 변경 */
   .sj-toggle[aria-expanded="true"]::before {
-    transform: rotate(45deg);
+    box-shadow:
+      0 0 0 transparent,
+      0 0 0 transparent;
+
+    transform: translate(-50%, -50%) rotate(45deg);
   }
 
   .sj-toggle[aria-expanded="true"]::after {
-    transform: rotate(-45deg);
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  /* 원형 버튼 터치 효과 */
+  .sj-float .sj-toggle:active {
+    scale: .92;
+    background: rgba(255, 255, 255, .55);
   }
 
   /* 메뉴 리스트 */
   .sj-float .sj-links {
     position: absolute;
-    bottom: 60px;
+    bottom: 66px;
     right: 0;
     width: 114px;
     display: grid;
-    gap: 8px;
+
+    /* 메뉴 사이 간격 */
+    gap: 13px;
   }
 
   .sj-float .sj-links[hidden] {
     display: none;
   }
 
-  /* 개별 메뉴 */
+  /* 개별 메뉴 버튼 */
   .sj-float .sj-links a {
     min-height: 44px;
     border-radius: var(--menu-radius);
-    animation: sj-rise .25s ease-out backwards;
+
+    /* 메뉴 버튼 투명도 */
+    background: rgba(255, 255, 255, .2);
+
+    animation: sj-rise .3s
+      cubic-bezier(.22, .61, .36, 1) backwards;
   }
 
-  /* 순차적으로 등장 */
+  /* 아래에서부터 순차적으로 등장 */
   .sj-float .sj-links a:nth-child(1) {
-    animation-delay: .12s;
+    animation-delay: .15s;
   }
 
   .sj-float .sj-links a:nth-child(2) {
-    animation-delay: .08s;
+    animation-delay: .10s;
   }
 
   .sj-float .sj-links a:nth-child(3) {
-    animation-delay: .04s;
+    animation-delay: .05s;
   }
 
+  .sj-float .sj-links a:nth-child(4) {
+    animation-delay: 0s;
+  }
+
+  /* 메뉴 터치 효과 */
   .sj-float .sj-links a:active {
-    background: #fff;
+    background: rgba(255, 255, 255, .70);
+    scale: .96;
   }
 
+  /* 등장 애니메이션 */
   @keyframes sj-rise {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(12px) scale(.95);
     }
 
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
   }
 
+  /* 모션 최소화 설정 대응 */
   @media (prefers-reduced-motion: reduce) {
     .sj-float .sj-links a {
       animation: none;
