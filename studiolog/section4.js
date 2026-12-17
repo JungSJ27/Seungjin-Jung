@@ -3,35 +3,35 @@
 const NEWS = [ 
 
     {
-    hero: "studiolog/secass4/NewsDDW2.png",
-    href: "studiolog/log/202604/",
+    hero: "studiolog/secass4/202708Front.png",
+    href: "studiolog/log/202708/",
     bg:   "#0a0a0a",
-    title: "DIGITAL DESIGN WEEK 26",
-    host: "Digital Exhibition Group",
-    when:  "Apr 20, 2026",
-    where: "Milan, Italy / Online",
+    title: "Share My Data",
+    host: "AAAF Gallery",
+    when:  "AUG 2027",
+    where: "New York, United States",
     cta:  "studiolog/",
     rw:6, rh:7, shift:0
   },
 
   {
-    hero: "studiolog/secass4/CN031526.avif",
-    href: "studiolog/log/202603.N2/",
+    hero: "studiolog/secass4/NewsAfterlives.jpg",
+    href: "studiolog/log/202505.N2/",
     bg: "#0a0a0a",
-    title: "Volume 2",
-    host:  "Brooklyn to Gangnam Magazine",
-    when:  "MAR 2026",
-    where: "Print + Digital Publication",
+    title: "Afterlives",
+    host:  "Pratt Interactive Arts alumni",
+    when:  "MAY 19th, 2025",
+    where: "New York, United States",
     rw:6, rh:7, shift:0
   },
       {
-    hero: "studiolog/secass4/NewsPlayful.png",
-    href: "studiolog/log/202603.N1/",
+    hero: "studiolog/secass4/NewsMetaMorphosis.png",
+    href: "studiolog/log/202505.N1/",
     bg:   "#0a0a0a",
-    title: "Playful",
-    host: "Domio Gallery",
-    when:  "Mar 6, 2026",
-    where: "Online Exhibition ",
+    title: "Meta-Morphosis",
+    host: "Pratt Digital Arts",
+    when:  "MAY 12th, 2026",
+    where: "New York, United States",
     rw:6, rh:7, shift:0
   }
 ];
