@@ -509,14 +509,7 @@ html, body{
   touch-action: pan-y;          /* 세로만 스크롤 허용 */
 }
 
-/* Section1: 작은 화면일 때 텍스트/바코드 숨김 */
-@media (max-width: 900px) {
-  #section1 h2,
-  #section1 .subtitle,
-  #section1 .code-stamp {
-    display: none !important;
-  }
-}
+
 
 /* Contact: 모바일에서 세로 스택 (<=900px) */
 @media (max-width: 900px) {
