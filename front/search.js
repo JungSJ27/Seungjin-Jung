@@ -31,7 +31,7 @@ export function ensureSearchPanel() {
         <div class="search-input-wrapper">
           <input type="text"
                  id="search-input"
-                 placeholder="Search through Public Pixels"
+                 placeholder="Search my work"
                  autocomplete="off" />
           <span id="clear-search"
                 class="clear-btn"

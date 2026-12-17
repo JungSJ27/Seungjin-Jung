@@ -289,3 +289,16 @@ header > .left > .main-nav > a::before {
     font-size: 12px;
   }
 }
+
+/* 기본 로고 */
+.logo-brand-img {
+  filter: none;
+  transition: filter 0.3s ease;
+}
+
+/* 검정 배경 페이지에서 흰색 로고 */
+body[data-page="artworks"] .logo-brand-img,
+body[data-page="studiolog"] .logo-brand-img,
+body[data-page="news"] .logo-brand-img {
+  filter: brightness(0) invert(0.7);
+}
