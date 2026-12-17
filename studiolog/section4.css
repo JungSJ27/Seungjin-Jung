@@ -259,12 +259,3 @@
 #section4.s4 .s4__slide:not(.is-active){ background: transparent !important; }
 #section4.s4 .s4__slide:not(.is-active) .s4__bg{ background: transparent !important; }
 
-/* 메뉴 텍스트 */
-.main-nav a{
-  color:#ffffffa9;
-}
-
-/* | 구분선 */
-.main-nav a::before{
-  background:#ffffffa9;
-}

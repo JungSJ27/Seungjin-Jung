@@ -84,6 +84,41 @@ section:first-of-type {
   margin-top: -2px;
   line-height: 1.0;
 }
+
+
+/* 모바일 */
+@media (max-width: 900px) {
+
+  /* 타이틀과 서브텍스트 왼쪽 정렬 */
+  #section1 {
+    padding-left: 20px;
+  }
+
+  .world-clock {
+    left: 20px;
+    bottom: 22px;
+    gap: 3px;
+  }
+
+  .clock-row {
+    grid-template-columns: 75px auto;
+    column-gap: 10px;
+  }
+
+  .clock-city {
+    font-size: 10px;
+    gap: 7px;
+  }
+
+  .clock-city::before {
+    width: 5px;
+    height: 5px;
+  }
+
+  .clock-time {
+    font-size: 12px;
+  }
+}
 /* ===== World Clock ===== */
 
 #section1 {

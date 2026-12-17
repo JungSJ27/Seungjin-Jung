@@ -577,9 +577,6 @@ body[data-page="artworks"] {
   --art-fg: #ffffffa9;
   --art-fg-strong: #ffffff;
   --art-muted: rgba(255,255,255,.52);
-
-  --header-icon: var(--art-fg);
-  --header-icon-hover: var(--art-fg-strong);
 }
 
 /* ───────────── Header ───────────── */
@@ -588,24 +585,6 @@ body[data-page="artworks"] header {
   color: var(--art-fg-strong);
   border-bottom: 1px solid #22262b;
   box-shadow: 0 1px 0 rgba(0,0,0,0.35);
-}
-
-/* Logo */
-body[data-page="artworks"] .logo-brand {
-  color: var(--art-fg);
-}
-body[data-page="artworks"] .logo-roman,
-body[data-page="artworks"] .logo-korean {
-  color: var(--art-muted);
-}
-
-/* Header icons */
-body[data-page="artworks"] header :is(.icon-btn, .search-icon, .cart-icon, .shop-toggle, .fa) {
-  color: var(--header-icon);
-  transition: color .15s ease;
-}
-body[data-page="artworks"] header :is(.icon-btn, .search-icon, .cart-icon, .shop-toggle):hover {
-  color: var(--header-icon-hover);
 }
 
 /* SVG icons sync */

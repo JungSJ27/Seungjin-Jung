@@ -290,15 +290,56 @@ header > .left > .main-nav > a::before {
   }
 }
 
+/* ===========================
+   Dark Page Header
+   Archive & Studio Log
+   =========================== */
+
 /* 기본 로고 */
 .logo-brand-img {
   filter: none;
-  transition: filter 0.3s ease;
+  transition: filter .3s ease;
 }
 
-/* 검정 배경 페이지에서 흰색 로고 */
-body[data-page="artworks"] .logo-brand-img,
-body[data-page="studiolog"] .logo-brand-img,
-body[data-page="news"] .logo-brand-img {
-  filter: brightness(0) invert(0.7);
+/* 다크 페이지 색상 설정 */
+body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"]) {
+  --dark-menu: rgba(255, 255, 255, .66);
+  --dark-divider: rgba(255, 255, 255, .35);
+  --dark-hover: #fff;
+}
+
+/* PNG 로고 */
+body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
+header .logo-brand-img {
+  filter: brightness(0) invert(.7);
+}
+
+/* 메뉴 텍스트 */
+body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
+header > .left > .main-nav > a {
+  color: var(--dark-menu);
+}
+
+/* 메뉴 구분선 */
+body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
+header > .left > .main-nav > a::before {
+  background: var(--dark-divider);
+}
+
+/* 메뉴 호버 */
+body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
+header > .left > .main-nav > a:hover {
+  color: var(--dark-hover);
+}
+
+/* 쇼핑백과 검색 아이콘 */
+body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
+header :is(.shop-toggle, .search-icon) {
+  color: var(--dark-menu);
+}
+
+/* 아이콘 호버 */
+body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
+header :is(.shop-toggle, .search-icon):hover {
+  color: var(--dark-hover);
 }

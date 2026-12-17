@@ -364,9 +364,6 @@ body[data-page="news"] header{
   color:var(--news-fg-strong);
   border-bottom:1px solid var(--news-border);
 }
-body[data-page="news"] .logo-brand{ color:var(--news-fg); }
-body[data-page="news"] .logo-roman,
-body[data-page="news"] .logo-korean{ color:var(--news-muted); }
 
 /* header icons (stroke sync) */
 body[data-page="news"] header :is(.icon-btn, .search-icon, .cart-icon, .shop-toggle, .fa){
@@ -479,16 +476,4 @@ body[data-page="news"] #cart :is(
   [data-cart-clear]
 ):hover{
   background:#1c1d22 !important;
-}
-
-/* 메뉴 텍스트 */
-.main-nav a{
-  color:#ffffffa9;
-}
-
-
-
-/* | 구분선 */
-.main-nav a::before{
-  background:#ffffffa9;
 }
