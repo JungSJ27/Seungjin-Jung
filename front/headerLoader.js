@@ -446,3 +446,4 @@ function setupSearchBar() {
 
 document.dispatchEvent(new CustomEvent("header-loaded"));
 
+import('/front/mobile-menu.js');

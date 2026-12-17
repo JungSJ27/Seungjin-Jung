@@ -343,3 +343,150 @@ body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
 header :is(.shop-toggle, .search-icon):hover {
   color: var(--dark-hover);
 }
+
+/* ===========================
+   Mobile Floating Menu
+   =========================== */
+
+/* 데스크톱에서는 숨김 */
+.sj-float {
+  display: none;
+}
+
+@media (max-width: 640px) {
+
+  /* 기존 헤더 메뉴 숨김 */
+  body.sj-menu-ready header > .left > .main-nav {
+    display: none !important;
+  }
+
+  /* 플로팅 메뉴 위치 */
+  .sj-float {
+    --menu-radius: 12px;
+
+    position: fixed;
+    right: 20px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 1200;
+    display: block;
+    font-family: "Pretendard Variable", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  /* 반투명 유리 효과 */
+  .sj-float .sj-toggle,
+  .sj-float .sj-links a {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.55);
+    background: rgba(255,255,255,.65);
+    color: #181818;
+    box-shadow: 0 3px 15px rgba(0,0,0,.12);
+
+    -webkit-backdrop-filter: blur(17px) saturate(125%);
+    backdrop-filter: blur(17px) saturate(125%);
+
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 원형 햄버거 버튼 */
+  .sj-float .sj-toggle {
+    appearance: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+  }
+
+  /* 햄버거 두 줄 */
+  .sj-toggle::before,
+  .sj-toggle::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transform: translateY(-3px);
+    transition: transform .22s ease;
+  }
+
+  .sj-toggle::after {
+    transform: translateY(3px);
+  }
+
+  /* 열렸을 때 X로 변경 */
+  .sj-toggle[aria-expanded="true"]::before {
+    transform: rotate(45deg);
+  }
+
+  .sj-toggle[aria-expanded="true"]::after {
+    transform: rotate(-45deg);
+  }
+
+  /* 메뉴 리스트 */
+  .sj-float .sj-links {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    width: 114px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .sj-float .sj-links[hidden] {
+    display: none;
+  }
+
+  /* 개별 메뉴 */
+  .sj-float .sj-links a {
+    min-height: 44px;
+    border-radius: var(--menu-radius);
+    animation: sj-rise .25s ease-out backwards;
+  }
+
+  /* 순차적으로 등장 */
+  .sj-float .sj-links a:nth-child(1) {
+    animation-delay: .12s;
+  }
+
+  .sj-float .sj-links a:nth-child(2) {
+    animation-delay: .08s;
+  }
+
+  .sj-float .sj-links a:nth-child(3) {
+    animation-delay: .04s;
+  }
+
+  .sj-float .sj-links a:active {
+    background: #fff;
+  }
+
+  @keyframes sj-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sj-float .sj-links a {
+      animation: none;
+    }
+
+    .sj-toggle::before,
+    .sj-toggle::after {
+      transition: none;
+    }
+  }
+}
