@@ -552,3 +552,11 @@ body.popup-open .list-toggle{
   pointer-events: none;
   z-index: 6; /* header보다 낮고 콘텐츠보단 위 */
 }
+
+/* MOBILE SAFARI BACKGROUND */
+@media (max-width: 768px) {
+  html,
+  body {
+    background-color: #ffffff !important;
+  }
+}
