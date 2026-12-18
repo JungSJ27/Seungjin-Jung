@@ -45,22 +45,12 @@ body[data-page="log"] header .shop-toggle {
   display: none !important;
 }
 
-/* 기본값: 연하게 */
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean {
-  color: rgba(255, 255, 255, 0.18) !important;
+/* PNG 로고 — 메뉴와 동일한 흰색 및 불투명도 */
+body[data-page="log"] header .logo-brand-img {
+  filter: brightness(0) invert(1) !important;
+  opacity: .18;
 }
 
-/* 글자 테두리만 쓰고 싶으면 아래를 켜고 위 color 줄은 지워도 됨
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean {
-  color: transparent !important;
-  -webkit-text-stroke: 0.7px rgba(255,255,255,0.28);
-  text-shadow: none !important;
-}
-*/
 
 /* 메뉴 텍스트 */
 .main-nav a{

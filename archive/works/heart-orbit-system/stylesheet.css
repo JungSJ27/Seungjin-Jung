@@ -102,13 +102,11 @@ body[data-page="log"] header .shop-toggle {
   display: none !important;
 }
 
-/* 로고 기본 톤 */
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean {
-  color: rgba(255, 255, 255, 0.18) !important;
+/* PNG 로고 — 메뉴 색상과 통일 */
+body[data-page="log"] header .logo-brand-img {
+  filter: brightness(0) invert(1) !important;
+  opacity: .18;
 }
-
 
 /* =======================================================
    HEADER HOVER ZONE (DESKTOP)

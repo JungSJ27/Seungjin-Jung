@@ -34,10 +34,10 @@ body[data-page="log"] header{
   z-index: 3000;
 }
 
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean{
-  color: rgba(0, 0, 0, 0.7) !important;
+/* PNG 로고 — 공통 메뉴 색상과 통일 */
+body[data-page="log"] header .logo-brand-img {
+  filter: brightness(0) !important;
+  opacity: .75;
 }
 
 /* 검색, 카트 아이콘 숨기기 */

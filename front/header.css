@@ -343,7 +343,7 @@ body[data-header-ink="black"] {
   --sj-filter: brightness(0);
 }
 html body:is([data-header-ink="white"], [data-header-ink="black"]) header .logo-brand-img {
-  filter: var(--sj-filter);
+  filter: var(--logo-filter, var(--sj-filter));
 }
 html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .left > .main-nav > a,
 html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .actions :is(.shop-toggle, .search-icon) {

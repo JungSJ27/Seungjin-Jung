@@ -56,11 +56,10 @@ body[data-page="log"] header {
   z-index: 3000;
 }
 
-/* 헤더 텍스트 (흰색) */
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean {
-  color: rgba(255, 255, 255, 0.9) !important;
+/* PNG 로고 — 메뉴와 동일한 흰색 */
+body[data-page="log"] header .logo-brand-img {
+  filter: brightness(0) invert(1) !important;
+  opacity: .9;
 }
 
 /* 서치/카트 아이콘 숨기기 */
@@ -305,10 +304,6 @@ body[data-page="log"] header .shop-toggle {
 
   .hero img {
     object-position: center top;
-  }
-
-  body[data-page="log"] header .logo-brand {
-    color: #fff !important;
   }
 
   .list-toggle {

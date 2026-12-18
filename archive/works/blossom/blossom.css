@@ -36,10 +36,10 @@ body[data-page="log"] header {
   z-index: 3000;
 }
 
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean {
-  color: rgba(234, 234, 236, 0.95) !important;
+/* PNG 로고 — 메뉴와 동일한 톤의 미색 회색 */
+body[data-page="log"] header .logo-brand-img {
+  filter: brightness(0) invert(.92) !important;
+  opacity: .95;
 }
 
 /* 검색, 카트 아이콘 숨기기 */
@@ -212,7 +212,7 @@ body{
 .art-meta {
   font-size: 13px;
   color: #000000;
-  line-height: 1.;
+  line-height: 1.5;
 }
 
 .art-meta.medium {
@@ -241,7 +241,7 @@ body{
 
 .art-section p {
   line-height: 1.7;
-  margin: 0 0px px;
+  margin: 0 0px 10px;
   font-size: 14px;
 
 }

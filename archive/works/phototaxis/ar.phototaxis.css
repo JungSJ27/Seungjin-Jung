@@ -41,6 +41,12 @@
   cursor: none !important;
 }
 
+ /* Phototaxis 전용 PNG 로고 */
+header .logo-brand-img {
+  filter: brightness(0) !important;
+  opacity: .1;
+}
+
 /* ===============================================
    MOBILE – header under phototaxis
 =============================================== */

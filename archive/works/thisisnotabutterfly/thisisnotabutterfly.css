@@ -50,9 +50,11 @@ body[data-page="log"] header{
   z-index: 3000;
 }
 
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean{ color: var(--fg) !important; }
+/* PNG 로고 — 메뉴와 동일한 다크 그레이 */
+body[data-page="log"] header .logo-brand-img {
+  filter: brightness(0) invert(.29) !important;
+  opacity: .95;
+}
 
 body[data-page="log"] header .search-icon,
 body[data-page="log"] header .shop-toggle{ display: none !important; }

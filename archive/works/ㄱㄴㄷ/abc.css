@@ -1,15 +1,8 @@
-/* ===============================================
-   FIX DEFAULT LAYOUT EFFECTS (LOG PAGE)
-=============================================== */
-
+/* Studio Log 상세 페이지 — 흰 배경 */
 body[data-page="log"] .pp-main::before,
 body[data-page="log"] .art-main::before {
   display: none !important;
 }
-
-/* ===============================================
-   GLOBAL BODY
-=============================================== */
 
 body {
   margin: 0;
@@ -19,11 +12,15 @@ body {
   color: #111;
 }
 
+/* 이 페이지의 헤더 색상 */
+body[data-page="log"] {
+  --logo-filter: brightness(0) invert(.13);
+  --log-menu: #404040;
+  --log-divider: #b3b3b3;
+  --log-list: #333;
+}
 
-/* ===============================================
-   HEADER BASE (COMMON)
-=============================================== */
-
+/* 헤더 위치와 스크롤 효과 */
 header,
 .pp-header {
   position: fixed;
@@ -31,10 +28,9 @@ header,
   left: 0;
   width: 100%;
   z-index: 3000;
-  transition: opacity 0.35s ease, transform 0.4s ease;
+  transition: opacity .35s ease, transform .4s ease;
 }
 
-/* hidden state */
 header.header-hidden,
 .pp-header.header-hidden {
   opacity: 0;
@@ -42,45 +38,36 @@ header.header-hidden,
   pointer-events: none;
 }
 
-/* ===============================================
-   HEADER STYLE (LOG PAGE ONLY)
-=============================================== */
-
 body[data-page="log"] header {
   background: transparent !important;
-  color: rgb(241, 238, 255) !important;
+  color: #222 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   padding-top: 10px !important;
 }
 
-/* logo colors */
-body[data-page="log"] header .logo-brand,
-body[data-page="log"] header .logo-roman,
-body[data-page="log"] header .logo-korean {
-  color: rgba(234, 234, 236, 0.95) !important;
+/* PNG 로고 */
+html body[data-page="log"] header .logo-brand-img {
+  filter: var(--logo-filter);
 }
 
-/* hide search and cart */
-body[data-page="log"] header .search-icon,
-body[data-page="log"] header .shop-toggle {
+/* 검색과 쇼핑백 숨김 */
+html body[data-page="log"] header .search-icon,
+html body[data-page="log"] header .shop-toggle {
   display: none !important;
 }
 
-/* 메뉴 텍스트 */
-.main-nav a{
-  color: rgba(234, 234, 236, 0.95);
+/* 상단 메뉴와 구분선 */
+html body[data-page="log"] header > .left > .main-nav > a {
+  color: var(--log-menu);
 }
 
-/* | 구분선 */
-.main-nav a::before{
-  background: rgba(234, 234, 236, 0.95);
+html body[data-page="log"] header > .left > .main-nav > a::before {
+  background: var(--log-divider);
+  opacity: 1;
 }
 
-/* ===============================================
-   LIST TOGGLE (BACK TO LIST)
-=============================================== */
-
+/* 목록으로 돌아가기 */
 .list-toggle {
   position: fixed;
   top: 12px;
@@ -89,9 +76,9 @@ body[data-page="log"] header .shop-toggle {
   height: 28px;
   z-index: 3500;
   cursor: pointer;
-  color: rgba(234, 234, 236, 0.95);
-  opacity: 0.9;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  color: var(--log-list, #333);
+  opacity: .9;
+  transition: opacity .25s ease, transform .25s ease;
 }
 
 .list-toggle:hover {
@@ -110,9 +97,7 @@ body[data-page="log"] header .shop-toggle {
   height: 24px;
 }
 
-
-
-/* HEADER 아래부터 화면 전체 사용 */
+/* 헤더 아래부터 화면 전체 사용 */
 .split-wrap {
   position: fixed;
   top: 70px;
@@ -121,13 +106,10 @@ body[data-page="log"] header .shop-toggle {
   height: calc(100vh - 70px);
   display: flex;
   background: #fff;
-  overflow: hidden; /* ⭐ 추가 */
+  overflow: hidden;
 }
 
-
-/* =====================
-   LEFT PANEL
-===================== */
+/* 왼쪽 이미지 패널 */
 .left-panel {
   position: relative;
   width: 70%;
@@ -137,8 +119,6 @@ body[data-page="log"] header .shop-toggle {
   box-sizing: border-box;
 }
 
-
-/* image track */
 .image-track {
   display: flex;
   height: 100%;
@@ -147,44 +127,34 @@ body[data-page="log"] header .shop-toggle {
   box-sizing: border-box;
 }
 
-/* images */
 .image-track img {
-  height: calc(100% - 30px); /* 위아래 패딩 고려 */
+  height: calc(100% - 30px);
   width: auto;
   object-fit: contain;
   margin-right: 10px;
   flex-shrink: 0;
 }
 
-/* scrollbar */
 .left-panel::-webkit-scrollbar {
   height: 6px;
 }
 
 .left-panel::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(0, 0, 0, .18);
 }
 
-
-
-/* photo counter */
 .photo-counter {
   position: fixed;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(0,0,0,0.55);
+  letter-spacing: .08em;
+  color: rgba(0, 0, 0, .55);
   pointer-events: none;
   user-select: none;
   transform: translate(-90%, 150%);
-  transition: opacity 0.25s ease; /* ⭐ 추가 */
+  transition: opacity .25s ease;
 }
 
-
-
-
-/* =====================
-   RIGHT PANEL
-===================== */
+/* 오른쪽 설명 패널 */
 .right-panel {
   width: 30%;
   min-width: 360px;
@@ -196,10 +166,7 @@ body[data-page="log"] header .shop-toggle {
 }
 
 .art-head {
-  margin-top: 20px;
-  margin-bottom: 0px;
-  margin-left: 10px;
-  margin-right: 10px;
+  margin: 20px 10px 0;
 }
 
 .art-title {
@@ -210,21 +177,18 @@ body[data-page="log"] header .shop-toggle {
 
 .art-meta {
   font-size: 13px;
-  color: #000000;
+  color: #000;
   line-height: 1.6;
 }
 
 .art-meta.medium {
-  padding-bottom: 8px;   /* ⭐ 이 값이 선 위치를 결정 */
-  margin-bottom: 0px;
-  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 8px;
+  margin-bottom: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, .1);
 }
 
-
-
-/* SECTIONS */
 .art-section {
-  margin-top:  40px;
+  margin-top: 40px;
   margin-left: 10px;
   margin-right: 10px;
 }
@@ -232,28 +196,25 @@ body[data-page="log"] header .shop-toggle {
 .art-section h2 {
   font-size: 15px;
   font-weight: 600;
-  margin: 0 0 0px;
-  letter-spacing: 0.08em;
+  margin: 0;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: #555;
 }
 
 .art-section p {
   line-height: 1.7;
-  margin: 0 0 28px; /* ⭐ 72px → 28px */
+  margin: 0 0 28px;
   font-size: 14px;
 }
 
-
-
 .art-section p.text.kor {
-  line-height: 1.85;    /* ⭐ 한글 가독성 */
-  font-size: 13px;      /* 살짝 작게 */
-  letter-spacing: -0.01em;
+  line-height: 1.85;
+  font-size: 13px;
+  letter-spacing: -.01em;
 }
 
-
-/* MODEL */
+/* 3D 모델 */
 .model-block {
   margin-top: 30px;
   padding-top: 40px;
@@ -265,6 +226,8 @@ body[data-page="log"] header .shop-toggle {
   width: 100%;
   height: 100%;
 }
+
+/* 모바일 및 태블릿 */
 @media (max-width: 1000px) {
   .split-wrap {
     position: relative;
@@ -306,14 +269,14 @@ body[data-page="log"] header .shop-toggle {
     bottom: 14px;
     transform: translateX(-50%);
     display: block;
-    z-index: 5;
     font-size: 12px;
     line-height: 1;
     color: #555;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, .88);
     padding: 6px 10px;
     border-radius: 999px;
     pointer-events: none;
+    z-index: 5;
   }
 
   .right-panel {
