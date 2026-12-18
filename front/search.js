@@ -2,8 +2,11 @@
 // PublicPixels 전체 화면 검색 오버레이
 
 export function ensureSearchPanel() {
-  if (window.__ppSearchInit) return;
-  window.__ppSearchInit = true;
+  if (window.__ppSearchInit) return true;
+  if (!document.body || !document.querySelector("header .search-icon")) {
+    document.addEventListener("header-loaded", ensureSearchPanel, { once: true });
+    return false;
+  }
 
   if (!Array.isArray(window.SEARCH_SOURCES) || window.SEARCH_SOURCES.length === 0) {
     const ROOT = location.pathname.startsWith("/PublicPixels/") ? "/PublicPixels" : "";
@@ -47,17 +50,17 @@ export function ensureSearchPanel() {
   const input      = panel.querySelector("#search-input");
   const clear      = panel.querySelector("#clear-search");
   const results    = panel.querySelector("#search-results");
-  const icon       = document.querySelector("header .search-icon");
-  const cartToggle = document.querySelector("[data-cart-open]");
+  const getIcon = () => document.querySelector("header .search-icon");
 
-  if (!input || !clear || !results || !icon) {
+  if (!input || !clear || !results || !getIcon()) {
     console.warn("[search] Missing required elements");
     return;
   }
 
   let DATA = [];
   let loaded = false;
-  let loading = false;
+  let loading = null;
+  let previousOverflow = "";
 
   function toAbs(u) {
     if (!u) return "";
@@ -118,9 +121,18 @@ export function ensureSearchPanel() {
     }
   }
 
-  async function loadAll() {
-    if (loaded || loading) return DATA;
-    loading = true;
+  function loadAll() {
+    if (loaded) return Promise.resolve(DATA);
+    if (!loading) {
+      loading = fetchIndex().catch(error => {
+        console.error("Search data failed:", error);
+        return DATA;
+      }).finally(() => { loading = null; });
+    }
+    return loading;
+  }
+
+  async function fetchIndex() {
 
     const urls = window.SEARCH_SOURCES || [];
     const rows = [];
@@ -143,8 +155,7 @@ export function ensureSearchPanel() {
       return true;
     });
 
-    loaded = true;
-    loading = false;
+    loaded = settled.some(s => s.status === "fulfilled");
     return DATA;
   }
 
@@ -232,33 +243,28 @@ export function ensureSearchPanel() {
   }
 
   function openSearch() {
+    if (panel.getAttribute("aria-hidden") === "false") return;
+    previousOverflow = document.body.style.overflow;
     panel.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
 
     panel.classList.remove("full");
     panel.classList.add("half");
 
-    renderDemo();
-
-    if (backdrop) {
-      backdrop.classList.add("visible");
-      backdrop.addEventListener("click", closeSearch);
-    }
-
+    backdrop.classList.add("visible");
     input.value = "";
-    renderDemo();
-
-    loadAll();
-
-    icon.setAttribute("aria-expanded", "true");
+    getIcon()?.setAttribute("aria-expanded", "true");
 
     // 검색이 열려있는 동안 Phaser 키보드를 꺼서 WASD가 input에 입력되게 함
     setGameKeyboardEnabled(false);
 
-    setTimeout(() => input.focus(), 10);
+    input.focus({ preventScroll: true });
+    renderDemo();
+    loadAll();
   }
 
   function closeSearch() {
+    if (panel.getAttribute("aria-hidden") !== "false") return;
     panel.setAttribute("aria-hidden", "true");
     panel.classList.remove("half", "full");
 
@@ -266,27 +272,29 @@ export function ensureSearchPanel() {
       backdrop.classList.remove("visible");
     }
 
-    document.body.style.overflow = "";
-    icon.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = previousOverflow;
+    getIcon()?.setAttribute("aria-expanded", "false");
     input.blur();
 
     // 검색 닫히면 Phaser 키보드 다시 켬
     setGameKeyboardEnabled(true);
   }
 
-  icon.addEventListener("click", (e) => {
-    e.preventDefault();
-    const hidden = panel.getAttribute("aria-hidden") === "true";
-    hidden ? openSearch() : closeSearch();
-  });
-
-  icon.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      const hidden = panel.getAttribute("aria-hidden") === "true";
-      hidden ? openSearch() : closeSearch();
-    }
-  });
+  // 헤더가 재생성되어도 현재 돋보기에 한 번만 반응한다.
+  function activate(event) {
+    const icon = event.target?.closest?.("header .search-icon");
+    if (!icon) return;
+    if (event.type === "keydown" &&
+        (event.repeat || !["Enter", " "].includes(event.key) ||
+         icon.matches("button, a[href]"))) return;
+    event.preventDefault();
+    if (panel.getAttribute("aria-hidden") === "false") closeSearch();
+    else openSearch();
+  }
+  window.addEventListener("click", activate, true);
+  window.addEventListener("keydown", activate, true);
+  backdrop.addEventListener("click", closeSearch);
+  clear.tabIndex = 0;
 
   clear.addEventListener("click", () => {
     if (input.value.trim()) {
@@ -307,13 +315,9 @@ export function ensureSearchPanel() {
     }
   });
 
-  if (cartToggle) {
-    cartToggle.addEventListener("click", () => {
-      if (panel.getAttribute("aria-hidden") === "false") {
-        closeSearch();
-      }
-    });
-  }
+  document.addEventListener("click", event => {
+    if (event.target?.closest?.("[data-cart-open]")) closeSearch();
+  }, true);
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && panel.getAttribute("aria-hidden") === "false") {
@@ -330,6 +334,7 @@ export function ensureSearchPanel() {
 
   // input에서 타이핑할 때는 다른 전역 keydown 리스너가 키를 못 먹게 보호
   input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSearch();
     e.stopImmediatePropagation();
   });
 
@@ -346,7 +351,16 @@ export function ensureSearchPanel() {
     panel.classList.remove("half");
     panel.classList.add("full");
 
-    if (!loaded) await loadAll();
+    if (!loaded) {
+      results.textContent = "Searching…";
+      await loadAll();
+      if (input.value.trim().toLowerCase() !== q ||
+          panel.getAttribute("aria-hidden") !== "false") return;
+      if (!loaded) {
+        results.textContent = "Could not load search results. Please try again.";
+        return;
+      }
+    }
 
     const key = q.replace(/\s+/g, "");
     const list = DATA.filter((d) =>
@@ -361,4 +375,7 @@ export function ensureSearchPanel() {
 
     renderResults(list);
   });
+  window.closeSearchPanel = closeSearch;
+  window.__ppSearchInit = true;
+  return true;
 }

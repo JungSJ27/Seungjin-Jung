@@ -58,295 +58,43 @@ function hardenHeaderIcons() {
 }
 
 
-  // Load search independently from cart/invoice. Replay one early tap.
-  function loadSearchPanel() {
-    const icon = document.querySelector('header .search-icon');
-    if (!icon) return;
-    const root = location.pathname.startsWith('/PublicPixels/') ? '/PublicPixels' : '';
-    window.SEARCH_SOURCES = [
-      root + '/archive/artworks.json',
-      root + '/pixelshop/shop.json',
-      root + '/studiolog/current.data.json'
-    ];
+  // 헤더 HTML과 검색 파일을 동시에 요청한다.
+  const root = location.pathname.startsWith('/PublicPixels/') ? '/PublicPixels' : '';
+  const searchUrl = root + '/front/search.js';
+  function prepareSearch() {
     ensureCSS(root + '/front/search.css');
-    let pending = false;
-    function capture(e) {
-      if (icon.contains(e.target)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        pending = true;
-      } else pending = false;
-    }
-    window.addEventListener('click', capture, true);
-    icon.setAttribute('aria-busy', 'true');
-    return import(root + '/front/search.js')
-      .then(mod => mod.ensureSearchPanel?.())
-      .catch(error => {
-        pending = false;
-        console.error('Search panel boot failed:', error);
-      })
-      .finally(() => {
-        window.removeEventListener('click', capture, true);
-        icon.removeAttribute('aria-busy');
-        if (pending && icon.isConnected && icon.getAttribute('aria-expanded') !== 'true') icon.click();
-      });
-  }
-
-  // ---------- search bar ----------
-function setupSearchBar() {
-  const root = document;
-
-  // 1 보장 마크업 생성
-  let bar = root.getElementById("search-bar");
-  if (!bar) {
-    bar = document.createElement("div");
-    bar.id = "search-bar";
-    bar.className = "search-bar hidden";
-    bar.innerHTML = `
-      <div class="search-input-wrapper">
-        <input type="text" id="search-input" placeholder="Search through Public Pixels" />
-        <span id="clear-search" class="clear-btn">×</span>
-      </div>
-      <div id="search-results" class="search-results"></div>
-    `;
-    document.body.appendChild(bar);
-  }
-
-  const input   = root.getElementById("search-input");
-  const results = root.getElementById("search-results");
-
-  // 2 아이콘 찾기
-  const icon = root.querySelector('header .search-icon[data-open-search]')
-            || root.querySelector('header .search-icon');
-  if (!bar || !input || !results || !icon) return;
-
-  // 3 백드롭 보장
-  let backdrop = root.getElementById("search-backdrop");
-  if (!backdrop) {
-    backdrop = document.createElement("div");
-    backdrop.id = "search-backdrop";
-    backdrop.className = "search-backdrop hidden";
-    document.body.appendChild(backdrop);
-  }
-
-  // clear 버튼 보장
-  let clear = root.getElementById("clear-search");
-  if (!clear) {
-    clear = root.createElement("span");
-    clear.id = "clear-search";
-    clear.className = "clear-btn";
-    clear.textContent = "×";
-    (bar.querySelector(".search-input-wrapper") || bar).appendChild(clear);
-  }
-
-
-  let currentIndex = -1;
-
-  function showBackdrop() {
-    backdrop.classList.remove("hidden");
-    const top = getComputedStyle(document.documentElement).getPropertyValue("--header-h") || "56px";
-    backdrop.style.top = top.trim();
-    backdrop.style.height = `calc(100vh - ${top.trim()})`;
-  }
-  function hideBackdrop(){ backdrop.classList.add("hidden"); }
-  function closeSearch(){ bar.classList.add("hidden"); results.innerHTML=""; hideBackdrop(); }
-
-  function renderRecommendations(arr){
-    currentIndex = -1;
-    results.innerHTML = `<div class="search-results-grid">
-      ${arr.map((d,i)=>`<div class="recommend-item" data-index="${i}" data-link="${d.link}">${d.title}</div>`).join("")}
-    </div>`;
-  }
-  function renderResults(filtered){
-    currentIndex = 0;
-    results.innerHTML = `<div class="search-results-images">
-      ${filtered.map((it,i)=>`
-        <div class="search-card${i===0?" highlighted":""}">
-          <img class="search-image" src="${it.image}" alt="${it.title}" />
-          <div class="card-title">${it.title}</div>
-        </div>`).join("")}
-    </div>`;
-  }
-
-  function toggleSearch(){
-    if (typeof window.closeCart === "function") window.closeCart();
-    const willOpen = bar.classList.contains("hidden");
-    if (willOpen){
-      bar.classList.remove("hidden");
-      input.value = ""; results.innerHTML = "";
-      input.focus(); renderRecommendations(data); showBackdrop();
-      const btn = document.querySelector("header .search-icon");
-      if (btn) btn.setAttribute("aria-expanded","true");
-      clear.setAttribute("role","button");
-      clear.setAttribute("aria-label","Clear or close search");
-      clear.tabIndex = 0;
-      clear.style.display = "block";
-    } else {
-      closeSearch();
-      const btn = document.querySelector("header .search-icon");
-      if (btn) btn.setAttribute("aria-expanded","false");
-    }
-  }
-  window.toggleSearch = toggleSearch;
-  window.closeSearch  = closeSearch;
-
-  // ✅ 단 하나의 위임 바인딩 (SVG/폰트 상관없이 항상 작동)
-  if (!window.__ppSearchDelegated){
-    window.__ppSearchDelegated = true;
-
-    document.addEventListener("click", (e)=>{
-      const btn = e.target.closest("header .search-icon");
-      if (!btn) return;
-      e.preventDefault();
-      toggleSearch();
-    }, { passive:false });
-
-    document.addEventListener("keydown", (e)=>{
-      const btn = e.target.closest("header .search-icon");
-      if (!btn) return;
-      if (e.key === "Enter" || e.key === " "){
-        e.preventDefault();
-        toggleSearch();
-      }
+    return import(searchUrl).catch(error => {
+      console.error('Search module failed:', error);
+      return null;
     });
   }
 
-  // backdrop/clear/input
-  backdrop.addEventListener("click", closeSearch);
-  clear.addEventListener("click", ()=>{
-    if (input.value.trim()){
-      input.value = ""; results.innerHTML = ""; input.focus(); renderRecommendations(data);
-    } else closeSearch();
-  });
-  clear.addEventListener("keydown", (e)=>{
-    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); clear.click(); }
-  });
-
-  input.addEventListener("input", function(){
-    const q = this.value.toLowerCase().replace(/\s+/g,"");
-    if (q){
-      const filtered = data.filter(d => d.title.toLowerCase().replace(/\s+/g,"").includes(q));
-      renderResults(filtered);
-    } else {
-      renderRecommendations(data);
-    }
-  });
-  // ===== 키보드 내비게이션 =====
-  // 리스트 수집 유틸
-  function collectLists(){
-    const recs  = results.querySelectorAll(".recommend-item");
-    const cards = results.querySelectorAll(".search-card");
-    const isRec = recs.length > 0 && cards.length === 0;
-    const list  = isRec ? recs : cards;
-    return { recs, cards, isRec, list };
-  }
-  // 카드형일 때 가로 개수 계산 (그리드 기준)
-  function itemsPerRow(){
-    const wrap = results.querySelector(".search-results-images");
-    const first = results.querySelector(".search-card");
-    if (!wrap || !first) return 1;
-    const cw = first.getBoundingClientRect().width || 1;
-    const ww = wrap.getBoundingClientRect().width || results.clientWidth || 1;
-    return Math.max(1, Math.round(ww / cw));
-  }
-  // 하이라이트 적용
-  function setHighlight(idx){
-    const { list } = collectLists();
-    list.forEach((el,i)=> el.classList.toggle("highlighted", i === idx));
-    currentIndex = idx;
-    if (list[idx]) list[idx].scrollIntoView({ block:"nearest", inline:"nearest" });
-  }
-  // 엔터 실행
-  function activateCurrent(){
-    const { isRec, list } = collectLists();
-    const el = list[currentIndex];
-    if (!el) return;
-
-    if (isRec){
-      const link = el.getAttribute("data-link");
-      if (link) location.href = link;
-    } else {
-      const title = el.querySelector(".card-title")?.textContent.trim();
-      const match = title && data.find(d => d.title === title);
-      if (match?.link) location.href = match.link;
+  async function bindSearch(moduleReady) {
+    const icon = document.querySelector('header .search-icon');
+    if (!icon) return;
+    const visibility = icon.style.visibility;
+    // 버튼 공간은 유지하고 실제 클릭 시점에 바로 포커스할 수 있게 한다.
+    icon.style.visibility = 'hidden';
+    try {
+      const mod = await moduleReady;
+      if (!mod) throw new Error('Search module unavailable');
+      const ready = await mod.ensureSearchPanel();
+      if (ready === false) throw new Error('Missing search controls');
+    } catch (error) {
+      console.error('Search panel boot failed:', error);
+      icon.addEventListener('click', async function retry() {
+        try {
+          const mod = await import(searchUrl + '?retry=' + Date.now());
+          if (await mod.ensureSearchPanel() !== false) {
+            icon.removeEventListener('click', retry);
+            if (icon.getAttribute('aria-expanded') !== 'true') icon.click();
+          }
+        } catch (err) { console.error('Search retry failed:', err); }
+      });
+    } finally {
+      icon.style.visibility = visibility;
     }
   }
-
-  // 입력창에서 방향키/엔터/ESC 처리
-  input.addEventListener("keydown", (e)=>{
-    const { isRec, list } = collectLists();
-    const hasList = list.length > 0;
-
-    if (e.key === "Escape"){ 
-      closeSearch(); 
-      return;
-    }
-    if (!hasList) return;
-
-    if (e.key === "ArrowDown"){
-      e.preventDefault();
-      if (currentIndex < 0) currentIndex = 0;
-      else if (isRec) currentIndex = (currentIndex + 1) % list.length;
-      else {
-        const n = itemsPerRow();
-        const next = currentIndex + n;
-        if (next < list.length) currentIndex = next;
-      }
-      setHighlight(currentIndex);
-    } else if (e.key === "ArrowUp"){
-      e.preventDefault();
-      if (currentIndex < 0) currentIndex = 0;
-      else if (isRec) currentIndex = (currentIndex - 1 + list.length) % list.length;
-      else {
-        const n = itemsPerRow();
-        const prev = currentIndex - n;
-        if (prev >= 0) currentIndex = prev;
-      }
-      setHighlight(currentIndex);
-    } else if (e.key === "ArrowRight" && !isRec){
-      e.preventDefault();
-      if (currentIndex + 1 < list.length){
-        currentIndex++;
-        setHighlight(currentIndex);
-      }
-    } else if (e.key === "ArrowLeft" && !isRec){
-      e.preventDefault();
-      if (currentIndex - 1 >= 0){
-        currentIndex--;
-        setHighlight(currentIndex);
-      }
-    } else if (e.key === "Enter"){
-      e.preventDefault();
-      if (currentIndex < 0) return;
-      activateCurrent();
-    }
-  });
-
-  // 마우스로 결과 클릭 시도
-  results.addEventListener("click", (e)=>{
-    const rec = e.target.closest(".recommend-item");
-    if (rec){
-      const link = rec.getAttribute("data-link");
-      if (link) location.href = link;
-      return;
-    }
-    const card = e.target.closest(".search-card");
-    if (card){
-      const title = card.querySelector(".card-title")?.textContent.trim();
-      const match = title && data.find(d => d.title === title);
-      if (match?.link) location.href = match.link;
-    }
-  });
-
-  // 바깥 클릭 시 닫기
-  document.addEventListener("click", (e)=>{
-    if (bar.classList.contains("hidden") ||
-        bar.contains(e.target) ||
-        e.target.closest(".search-icon") ||
-        e.target.closest("#search-backdrop")) return;
-    closeSearch();
-  });
-}
 
   // ---------- cart opener (header only; drawer is owned by CartPanel.js) ----------
   function wireCartButton() {
@@ -415,9 +163,10 @@ function setupSearchBar() {
 
 
   async function injectHeader() {
+    const searchModule = prepareSearch();
     const anchor = document.querySelector('[data-include="header"]');
     if (anchor && !anchor.querySelector('header') && !document.querySelector('body > header')) {
-      const candidates = ['/front/header.html','front/header.html','../front/header.html','../../front/header.html'];
+      const candidates = [root + '/front/header.html','front/header.html','../front/header.html','../../front/header.html'];
       let html, lastErr;
       for (const url of candidates) {
         try { html = await fetchText(url); break; }
@@ -432,7 +181,7 @@ function setupSearchBar() {
     }
     wireResizeFontEvents();
     hardenHeaderIcons();
-    const searchReady = loadSearchPanel();
+    const searchReady = bindSearch(searchModule);
     document.dispatchEvent(new CustomEvent('header-loaded'));
     await bootPanels();
     wireCartButton();
