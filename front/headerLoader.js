@@ -57,29 +57,40 @@ function hardenHeaderIcons() {
   si.setAttribute("aria-label", "Open search");
 }
 
-   // 검색 패널 모듈 로더
-async function loadSearchPanel() {
-  const root = location.pathname.startsWith("/PublicPixels/")
-    ? "/PublicPixels"
-    : "";
 
-  window.SEARCH_SOURCES = [
-    `${root}/archive/artworks.json`,
-    `${root}/pixelshop/shop.json`,
-    `${root}/studiolog/current.data.json`
-  ];
-
-  try {
-    ensureCSS(`${root}/front/search.css`);
-
-    const mod = await import(`${root}/front/search.js`);
-    if (typeof mod.ensureSearchPanel === "function") {
-      await mod.ensureSearchPanel();
+  // Load search independently from cart/invoice. Replay one early tap.
+  function loadSearchPanel() {
+    const icon = document.querySelector('header .search-icon');
+    if (!icon) return;
+    const root = location.pathname.startsWith('/PublicPixels/') ? '/PublicPixels' : '';
+    window.SEARCH_SOURCES = [
+      root + '/archive/artworks.json',
+      root + '/pixelshop/shop.json',
+      root + '/studiolog/current.data.json'
+    ];
+    ensureCSS(root + '/front/search.css');
+    let pending = false;
+    function capture(e) {
+      if (icon.contains(e.target)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        pending = true;
+      } else pending = false;
     }
-  } catch (error) {
-    console.error("Search panel boot failed:", error);
+    window.addEventListener('click', capture, true);
+    icon.setAttribute('aria-busy', 'true');
+    return import(root + '/front/search.js')
+      .then(mod => mod.ensureSearchPanel?.())
+      .catch(error => {
+        pending = false;
+        console.error('Search panel boot failed:', error);
+      })
+      .finally(() => {
+        window.removeEventListener('click', capture, true);
+        icon.removeAttribute('aria-busy');
+        if (pending && icon.isConnected && icon.getAttribute('aria-expanded') !== 'true') icon.click();
+      });
   }
-}
 
   // ---------- search bar ----------
 function setupSearchBar() {
@@ -402,48 +413,34 @@ function setupSearchBar() {
     }
   }
 
-  // ---------- boot header features ----------
-  function bootHeaderFeatures() {
-    wireResizeFontEvents();
-    hardenHeaderIcons();
 
-    // 기존 setupSearchBar() 대신 모듈형 서치 부팅
-    loadSearchPanel();
-
-    wireCartButton();
-  }
-
-  // ---------- inject or boot ----------
   async function injectHeader() {
     const anchor = document.querySelector('[data-include="header"]');
-
-    if (!anchor) {
-      await bootPanels();        // ← 패널 선 부팅
-      bootHeaderFeatures();
-      return;
+    if (anchor && !anchor.querySelector('header') && !document.querySelector('body > header')) {
+      const candidates = ['/front/header.html','front/header.html','../front/header.html','../../front/header.html'];
+      let html, lastErr;
+      for (const url of candidates) {
+        try { html = await fetchText(url); break; }
+        catch (error) { lastErr = error; }
+      }
+      if (!html) {
+        console.error('Header injection failed:', lastErr);
+        await bootPanels();
+        return;
+      }
+      anchor.insertAdjacentHTML('afterbegin', html);
     }
-
-    if (anchor.querySelector("header") || document.querySelector("body > header")) {
-      await bootPanels();
-      bootHeaderFeatures();
-      return;
-    }
-
-    const candidates = ["/front/header.html","front/header.html","../front/header.html","../../front/header.html"];
-    let html = null, lastErr = null;
-    for (const url of candidates) { try { html = await fetchText(url); break; } catch (e) { lastErr = e; } }
-    if (!html) { console.error("Header injection failed:", lastErr); await bootPanels(); return; }
-
-    anchor.insertAdjacentHTML("afterbegin", html);
-
+    wireResizeFontEvents();
+    hardenHeaderIcons();
+    const searchReady = loadSearchPanel();
+    document.dispatchEvent(new CustomEvent('header-loaded'));
     await bootPanels();
-    bootHeaderFeatures();
-    window.dispatchEvent(new CustomEvent("header:ready"));
+    wireCartButton();
+    await searchReady;
+    window.dispatchEvent(new CustomEvent('header:ready'));
   }
 
   ready(injectHeader);
 })();
 
-document.dispatchEvent(new CustomEvent("header-loaded"));
-
-import('/front/mobile-menu.js');
+import('./mobile-menu.js').catch(error => console.error('Mobile menu:', error));
