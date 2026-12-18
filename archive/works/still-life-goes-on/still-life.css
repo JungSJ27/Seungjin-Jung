@@ -553,30 +553,3 @@ body.popup-open .list-toggle{
   z-index: 6; /* header보다 낮고 콘텐츠보단 위 */
 }
 
-
-@media (max-width: 768px) {
-
-  :root {
-    --safari-color: #ffff;
-  }
-
-  body::before,
-  body::after {
-    content: "";
-    position: fixed;
-    left: 0;
-    width: 100%;
-    height: 20px;
-    background: var(--safari-color);
-    pointer-events: none;
-  }
-
-  body::before {
-    top: -20px;
-  }
-
-  body::after {
-    bottom: -20px;
-  }
-
-}
