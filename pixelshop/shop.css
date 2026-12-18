@@ -18,6 +18,7 @@
 html,body{ background:var(--bg); color:var(--ink); }
 body{ margin:0; }
 
+
 /* 컨테이너: 3000px까진 vw로 커지고 그 이후엔 중앙 고정 */
 .shop{
   width: min(96vw, 3000px);

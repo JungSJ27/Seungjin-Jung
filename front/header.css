@@ -1,4 +1,5 @@
 /* front/header.css */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
 :root {
   --bag-size: 20px;
@@ -59,16 +60,25 @@ header > .left > .main-nav {
   flex: 0 0 auto;
   align-items: center;
   justify-content: flex-start;
+
+  /* 모든 페이지 공통 폰트 */
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
   font-size: .8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
 }
 
 header > .left > .main-nav > a {
   position: relative;
   padding: 0 18px;
-  color: rgba(0, 0, 0, .75);
   text-decoration: none;
 }
 
+/* 기본 색상 — 개별 페이지 설정 우선 */
+:where(header .main-nav a) {
+  color: rgba(0, 0, 0, .75);
+}
 
 header > .left > .main-nav > a::before {
   content: "";
@@ -77,8 +87,13 @@ header > .left > .main-nav > a::before {
   left: 0;
   width: 1px;
   height: 8px;
-  background: rgba(0, 0, 0, .3);
   transform: translateY(-50%);
+}
+
+/* 상세 페이지는 링크 색을 따라가며, 목록은 아래에서 밝기를 지정 */
+:where(header .main-nav a)::before {
+  background-color: var(--sj-divider, currentColor);
+  opacity: var(--sj-divider-opacity, .4);
 }
 
 /* 쇼핑백과 검색 */
@@ -290,58 +305,53 @@ header > .left > .main-nav > a::before {
   }
 }
 
-/* ===========================
-   Dark Page Header
-   Archive & Studio Log
-   =========================== */
-
-/* 기본 로고 */
-.logo-brand-img {
-  filter: none;
+/* PNG 기본값. 개별 페이지의 --logo-filter를 우선 적용 */
+:where(header .logo-brand-img) {
+  filter: var(--logo-filter, var(--sj-logo-default, none));
   transition: filter .3s ease;
 }
 
-/* 다크 페이지 색상 설정 */
-body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"]) {
-  --dark-menu: rgba(255, 255, 255, .66);
-  --dark-divider: rgba(255, 255, 255, .35);
+/* 어두운 목록 화면 */
+:where(body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])) {
+  --sj-logo-default: brightness(0) invert(.7);
+  --dark-menu: rgba(255,255,255,.66);
   --dark-hover: #fff;
+  --sj-divider: rgba(255,255,255,.35);
+  --sj-divider-opacity: 1;
 }
-
-/* PNG 로고 */
 body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
-header .logo-brand-img {
-  filter: brightness(0) invert(.7);
-}
-
-/* 메뉴 텍스트 */
-body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
-header > .left > .main-nav > a {
+header :is(.main-nav > a, .shop-toggle, .search-icon) {
   color: var(--dark-menu);
 }
-
-/* 메뉴 구분선 */
 body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
-header > .left > .main-nav > a::before {
-  background: var(--dark-divider);
-}
-
-/* 메뉴 호버 */
-body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
-header > .left > .main-nav > a:hover {
+header :is(.main-nav > a, .shop-toggle, .search-icon):is(:hover, :focus-visible) {
   color: var(--dark-hover);
 }
-
-/* 쇼핑백과 검색 아이콘 */
 body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
-header :is(.shop-toggle, .search-icon) {
-  color: var(--dark-menu);
+header .main-nav > a::before {
+  background-color: var(--sj-divider);
+  opacity: 1;
 }
 
-/* 아이콘 호버 */
-body:is([data-page="artworks"], [data-page="studiolog"], [data-page="news"])
-header :is(.shop-toggle, .search-icon):hover {
-  color: var(--dark-hover);
+/* 사진 위 헤더. body에 원하는 글자색을 지정한 페이지만 적용 */
+body[data-header-ink="white"] {
+  --sj-ink: #fff;
+  --sj-filter: brightness(0) invert(1);
+}
+body[data-header-ink="black"] {
+  --sj-ink: #181818;
+  --sj-filter: brightness(0);
+}
+html body:is([data-header-ink="white"], [data-header-ink="black"]) header .logo-brand-img {
+  filter: var(--sj-filter);
+}
+html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .left > .main-nav > a,
+html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .actions :is(.shop-toggle, .search-icon) {
+  color: var(--sj-ink);
+}
+html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .left > .main-nav > a::before {
+  background-color: currentColor;
+  opacity: .4;
 }
 
 /* ===========================
