@@ -24,21 +24,10 @@
   --gear-blur: 0.6px;
 
   /* PC 글씨 중심 위치, 글씨 크기 */
-  --text-x: 91%;
-  --text-y: 86%;
-  --title-size: max(17px, 2.12vw);
-  --subtitle-size: max(12px, 1.16vw);
-
   /* 제목과 부제 */
-  --title-color: #09142e;
-  --title-weight: 500;
-  --title-spacing: 0.125em;
-  --subtitle-color: #0c1835;
-  --subtitle-weight: 400;
-  --subtitle-spacing: -0.02em;
-  --indent: 0.2em;           /* 부제 들여쓰기 */
-  --gap: 0.6em;              /* 제목과 부제 간격 */
-  --leading: 1.32;           /* 부제 행간 */
+           /* 부제 들여쓰기 */
+              /* 제목과 부제 간격 */
+           /* 부제 행간 */
   margin: 0;
   background: var(--bg-start);
 }
@@ -46,10 +35,6 @@
 /* 3. 모바일 글씨 위치와 크기 */
 @media (max-width: 679px) {
   .archive-view {
-    --text-x: 24%;
-    --text-y: 88%;
-    --title-size: max(17px, 7.2vw);
-    --subtitle-size: max(12px, 3.7vw);
     --haze: radial-gradient(ellipse 87% 23% at 50% 77%, var(--mobile-light), transparent);
   }
 }
@@ -116,10 +101,10 @@
 /* PC */
 
 .archive-view #label {
-  --text-x: 91.3%;
-  --text-y: 50.2%;
-  --title-size: max(17px, 2.12vw);
-  --subtitle-size: max(12px, 1.16vw);
+  --text-x: 94.6%;
+  --text-y: 49.1%;
+  --title-size: 18px;
+  --subtitle-size: 12px;
   --title-color: #2d3852;
   --title-weight: 600;
   --title-spacing: 0.125em;
@@ -137,10 +122,10 @@
 /* 모바일 */
 
 .archive-view #mobileLabel {
-  --text-x: 22.2%;
+  --text-x: 13.4%;
   --text-y: 81.8%;
-  --title-size: max(17px, 6.85vw);
-  --subtitle-size: max(12px, 3.76vw);
+  --title-size: 13px;
+  --subtitle-size: 8.5px;
   --title-color: #0e1b3a;
   --title-weight: 350;
   --title-spacing: 0.11em;
