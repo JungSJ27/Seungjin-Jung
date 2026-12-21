@@ -1,0 +1,14 @@
+body{margin:0;background:#080911;color:white;font:13px monospace;overflow:hidden}
+#game-root{position:fixed;inset:0;touch-action:none}
+canvas{display:block;image-rendering:pixelated}
+.exit,footer,#message,button{position:fixed;color:white;background:#10101edf;padding:11px 15px;border:1px solid #ffffff60;border-radius:4px;text-decoration:none}
+.exit{top:max(18px,env(safe-area-inset-top));right:18px;z-index:2;letter-spacing:.12em}
+footer{bottom:18px;left:18px;pointer-events:none}
+#message{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;line-height:1.7}
+#message a{color:inherit}
+#pad{display:none;position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:20px;grid-template-columns:repeat(3,50px);gap:5px;touch-action:none;user-select:none;-webkit-user-select:none}
+button{position:static;height:50px;padding:0;font:24px sans-serif;touch-action:none}
+button:active,.exit:hover{background:#504583}
+[data-dir=up]{grid-column:2}
+[data-dir=left]{grid-column:1}
+@media(any-pointer:coarse),(max-width:768px){#pad{display:grid}footer{display:none}}

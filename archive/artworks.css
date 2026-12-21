@@ -6,7 +6,7 @@
   --filter-radius: 0px;     /* 검색창과 드롭다운 3개 */
   --card-radius: 0px;       /* 작품 이미지와 하단 설명을 감싸는 카드 */
   --tag-radius: 2px;        /* 카드 안의 태그 */
-  --chip-radius: 2px;       /* 선택한 필터의 삭제 버튼 */
+  --chip-radius: 1px;       /* 선택한 필터의 삭제 버튼 */
   --badge-radius: 2px;      /* 추천 작품의 별 표시 */
   --toolbar-radius: 0px;   /* 필터 전체를 감싸는 배경 */
 
@@ -200,7 +200,7 @@ body{ margin:0; color:var(--ink); }
 .filter-chip{
   background:#2f35535f; color:#b7bcc7;
   padding:4px 13px; border-radius:var(--chip-radius); font-size:11px; cursor:pointer;
-  outline:.8px solid #6b80aa; outline-offset:2px;
+  outline:.8px solid #737172; outline-offset:2px;
 }
 .filter-chip:hover{ background:#1f2533; }
 

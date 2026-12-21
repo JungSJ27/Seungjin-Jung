@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pixels · Seungjin Jung</title>
+<link rel="stylesheet" href="game.css">
+<body>
+<main id="game-root" aria-label="Pixels"></main>
+<a class="exit" href="/archive/">EXIT</a>
+<div id="message" role="status">Loading Pixels…</div>
+<footer>Move with WASD or arrow keys</footer>
+<div id="pad" aria-label="Movement">
+<button data-dir="up" aria-label="Up">↑</button><button data-dir="left" aria-label="Left">←</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+<script defer src="game.js"></script>
+</body></html>
