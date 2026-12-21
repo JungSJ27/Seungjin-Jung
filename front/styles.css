@@ -61,7 +61,7 @@ section:first-of-type {
    =========================== */
 
 #section1 {
-  background-image: url('/front/Profile.png');
+  background-image: url('/front/Profile.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -203,6 +203,14 @@ section:first-of-type {
 
 /* 모바일 */
 @media (max-width: 900px) {
+
+  #section1 {
+    background-image: url('/front/Profile-1440.webp');
+    padding-left: 20px;
+  
+
+  /* 나머지 기존 코드 유지 */
+}
   .world-clock {
     left: 20px;
     bottom: 22px;
