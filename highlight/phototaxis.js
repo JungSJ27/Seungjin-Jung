@@ -141,7 +141,7 @@ if (window.PointerEvent) {
 
     // ---- assets
     const mothImg = new Image();
-    mothImg.src = 'front/Moth.png';
+    mothImg.src = 'front/Moth.webp';
 
     // ---- palette (moth glow)
     const GLOW_NEAR = 'rgba(148, 115, 155, 0.88)';

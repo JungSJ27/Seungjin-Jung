@@ -96,9 +96,13 @@
   // 강제 시작 이벤트 훅 (디버그/외부 트리거용)
   window.addEventListener('phototaxis:force-start', () => API.start({ force:true }));
 
-  // 홈에서 세션당 1회 자동 실행
-  API.maybeAutoStartOncePerSession();
-
+  // 홈에서 세션당 1회 자동 실행 (모바일 제외)
+  if (!window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches) {
+    API.maybeAutoStartOncePerSession();
+  } else {
+    API.hide();
+  }
+  
   // URL로 강제 시작 테스트 (?pt=1)
   try {
     const url = new URL(location.href);
