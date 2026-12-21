@@ -380,8 +380,8 @@ html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .lef
     z-index: 1200;
     display: block;
     font-family: "Pretendard Variable", sans-serif;
-    font-size: 14px;
-    font-weight: 400;
+    font-size: 12.5px;
+    font-weight: 450;
   }
 
   /* 공통 유리 효과 */
@@ -418,12 +418,12 @@ html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .lef
     appearance: none;
     -webkit-appearance: none;
     position: relative;
-    width: 46px;
-    height: 46px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
 
     /* 원형 버튼 투명도 */
-    background: rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .1);
   }
 
   /* 햄버거 기본 선 */
@@ -433,7 +433,7 @@ html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .lef
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 20px;
+    width: 17px;
     height: 1.5px;
     border-radius: 2px;
     background: currentColor;
@@ -474,7 +474,7 @@ html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .lef
   /* 원형 버튼 터치 효과 */
   .sj-float .sj-toggle:active {
     scale: .92;
-    background: rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .3);
   }
 
   /* 메뉴 리스트 */
@@ -482,11 +482,11 @@ html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .lef
     position: absolute;
     bottom: 66px;
     right: 0;
-    width: 114px;
+    width: 100px;
     display: grid;
 
     /* 메뉴 사이 간격 */
-    gap: 13px;
+    gap: 4px;
   }
 
   .sj-float .sj-links[hidden] {
@@ -495,8 +495,8 @@ html body:is([data-header-ink="white"], [data-header-ink="black"]) header > .lef
 
   /* 개별 메뉴 버튼 */
   .sj-float .sj-links a {
-    min-height: 44px;
-    border-radius: var(--menu-radius);
+    min-height: 40px;
+    border-radius: 0px;
 
     /* 메뉴 버튼 투명도 */
     background: rgba(255, 255, 255, .2);
