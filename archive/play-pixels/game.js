@@ -1,16 +1,14 @@
 (() => {
   const GAME_PARENT_ID = "game-root";
 
-  const R2_ROOT = "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/";
-  const R2_PIXELS_DIR = R2_ROOT + "archive/pixels/";
 
 
-  const PLAYER_FRONT_URL = "/archive/PiFront.png";
-  const PLAYER_SIDE_URL = "/archive/PiSide.png";
-  const PLAYER_BACK_URL = "/archive/PiBack.png";
+  const PLAYER_FRONT_URL = "./assets/PiFront.png";
+  const PLAYER_SIDE_URL = "./assets/PiSide.png";
+  const PLAYER_BACK_URL = "./assets/PiBack.png";
 
   const MAP_KEY = "map";
-  const MAP_JSON = "/archive/pixels.json";
+  const MAP_JSON = "./assets/pixels.json";
 
   const MIN_ZOOM = 0.4;
   const MAX_ZOOM = 4.0;
@@ -51,12 +49,11 @@
   let isChangingPage = false;
   let lastDirection = "front";
 
-  function toR2TilesetUrl(tiledImagePath) {
+  function localTilesetUrl(tiledImagePath) {
     if (!tiledImagePath) return "";
     let s = String(tiledImagePath).replace(/\\/g, "/");
-    if (/^https?:\/\//i.test(s)) return s;
     const file = s.split("/").pop();
-    return R2_PIXELS_DIR + file;
+    return "./tiles/" + encodeURIComponent(file);
   }
 
   function getTiledProperty(obj, key) {
@@ -140,7 +137,7 @@
       if (!ts.image) continue;
 
       const key = "ts_" + ts.name;
-      const url = toR2TilesetUrl(ts.image);
+      const url = localTilesetUrl(ts.image);
 
       scene.load.image(key, url);
       ts.__phaserKey = key;
