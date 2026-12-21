@@ -1,4 +1,38 @@
-[{
+[
+
+{
+  "id": "knyaa.org",
+  "slug": "knyaa.org",
+  "href": "https://www.knyaa.org/",
+  "title": "knyaa.org",
+  "year": 2026,
+  "medium": ["Web Design"],
+  "tags": ["Commission"],
+  "dimensions": "Responsive Website",
+  "status": "public",
+  "featured": false,
+  "themeColor": "#0a1322",
+  "thumb": { "src": "./secass2/Thumbnail_KNYAA.webp", "alt": "KNYAA website thumbnail" },
+  "image": "/archive/secass2/Thumbnail_KNYAA.webp",
+  "hero": { "src": "", "alt": "", "ratio": "" },
+  "assets": [
+    { "type": "image", "src": "", "alt": "" },
+    { "type": "video", "src": "", "poster": "", "alt": "" }
+  ],
+  "description": {
+    "short": "Official website of the Korean-New York Artist Association (KNYAA).",
+    "long": "A responsive website designed using Wix for the Korean-New York Artist Association (KNYAA). The website brings together artist profiles, exhibition archives, and organizational information within a cohesive digital platform, providing an accessible space for visitors to explore the association’s activities and its community of artists."
+  },
+  "credits": [{ "role": "Web Designer", "name": "JJ Seungjin Jung" }],
+  "exhibition": {
+    "venue": "Online",
+    "location": "Web-based",
+    "date": "2026"
+  },
+  "links": []
+},
+  
+  {
   "id": "Pixels",
   "slug": "PublicPixels",
   "href": "/archive/works/pixels/",
@@ -30,32 +64,42 @@
   },
   "links": []
 },
-
-  {
-    "id": "PublicPixels",
-    "slug": "PublicPixels",
-    "href": "/archive/works/publicpixels/",
-    "title": "PublicPixels",
-    "year": 2025,
-    "medium": ["Generative Art", "Interactive Art"],
-    "tags": ["Creative Coding", "Branding"],
-    "dimensions": "variable",
-    "status": "private",
-    "password": "1234",
-    "featured": true,
-    "themeColor": "#0a1322",
-    "thumb": { "src": "./secass2/Thumbnail_PP.png", "alt": "PublicPixels thumbnail" },
-    "image": "/archive/secass2/Thumbnail_PP.png",
-    "hero": { "src": "", "alt": "", "ratio": "" },
-    "assets": [
-      { "type": "image", "src": "", "alt": "" },
-      { "type": "video", "src": "", "poster": "", "alt": "" }
-    ],
-    "description": { "short": "", "long": "" },
-    "credits": [{ "role": "Artist", "name": "JJ Seungjin Jung" }],
-    "exhibition": { "venue": "", "location": "", "date": "2025-11" },
-    "links": []
+  
+  
+  
+  
+ {
+  "id": "siasangboklee.com",
+  "slug": "siasangboklee.com",
+  "href": "https://siasangboklee.com/",
+  "title": "siasangboklee.com",
+  "year": 2026,
+  "medium": ["Web Design"],
+  "tags": ["Commission"],
+  "dimensions": "Responsive Website",
+  "status": "public",
+  "featured": false,
+  "themeColor": "#0a1322",
+  "thumb": { "src": "./secass2/Thumbnail_SiaSangbokLee.webp", "alt": "Sia Sangbok Lee website thumbnail" },
+  "image": "/archive/secass2/Thumbnail_SiaSangbokLee.webp",
+  "hero": { "src": "", "alt": "", "ratio": "" },
+  "assets": [
+    { "type": "image", "src": "", "alt": "" },
+    { "type": "video", "src": "", "poster": "", "alt": "" }
+  ],
+  "description": {
+    "short": "Official artist website for Sia Sangbok Lee.",
+    "long": "A responsive portfolio website designed for artist Sia Sangbok Lee, showcasing selected artworks, exhibitions, and the artist’s creative practice."
   },
+  "credits": [{ "role": "Web Designer", "name": "JJ Seungjin Jung" }],
+  "exhibition": {
+    "venue": "Online",
+    "location": "Web-based",
+    "date": "2026"
+  },
+  "links": []
+},
+
 
   {
     "id": "Still-Life",
