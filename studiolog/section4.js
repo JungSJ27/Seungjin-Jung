@@ -3,7 +3,7 @@
 const NEWS = [ 
 
     {
-    hero: "studiolog/secass4/202708Front.png",
+    hero: "studiolog/secass4/202708Front.webp",
     href: "studiolog/log/202708/",
     bg:   "#0a0a0a",
     title: "Share My Data",
