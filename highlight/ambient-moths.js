@@ -8,7 +8,7 @@
     count: Math.floor(Math.random()*8), // 0~7 랜덤
     mothSize: 11,
     mothAlpha: 1,                     // 0~1
-    glow: 'rgba(109, 224, 178, 0.85)',
+    glow: 'rgba(145, 213, 106, 0.85)',
     shadowBlur: 10,
 
     // steering
@@ -85,9 +85,9 @@
   dotSprite.width = dotSprite.height = 32;
   const dctx = dotSprite.getContext('2d');
   const gdot = dctx.createRadialGradient(16,16,0,16,16,14);
-  gdot.addColorStop(0,'rgb(48, 53, 189)');
-  gdot.addColorStop(0.4,'rgba(199, 180, 250, 0.55)');
-  gdot.addColorStop(1,'rgba(255,255,255,0)');
+  gdot.addColorStop(0,'rgb(48, 189, 86)');
+  gdot.addColorStop(0.4,'rgba(180, 236, 250, 0.55)');
+  gdot.addColorStop(1,'rgba(255, 255, 255, 0)');
   dctx.fillStyle = gdot;
   dctx.beginPath(); dctx.arc(16,16,14,0,Math.PI*2); dctx.fill();
 

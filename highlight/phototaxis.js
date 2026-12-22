@@ -144,8 +144,8 @@ if (window.PointerEvent) {
     mothImg.src = 'front/Moth.webp';
 
     // ---- palette (moth glow)
-    const GLOW_NEAR = 'rgba(148, 115, 155, 0.88)';
-    const GLOW_FAR = 'rgba(97, 54, 165, 0.64)';
+    const GLOW_NEAR = 'rgba(106, 179, 213, 0.85)';
+    const GLOW_FAR = 'rgba(54, 114, 134, 0.64)';
 
     // ---- moths
     const points = [];
@@ -227,9 +227,9 @@ if (window.PointerEvent) {
     dotSprite.width = dotSprite.height = 32;
     const dctx = dotSprite.getContext('2d');
     const gdot = dctx.createRadialGradient(16, 16, 0, 16, 16, 14);
-    gdot.addColorStop(0, 'rgb(88, 59, 128)');
-    gdot.addColorStop(0.4, 'rgba(223, 140, 170, 0.55)');
-    gdot.addColorStop(1, 'rgba(255,255,255,0)');
+    gdot.addColorStop(0,'rgb(48, 189, 86)');
+    gdot.addColorStop(0.4,'rgba(180, 236, 250, 0.55)');
+    gdot.addColorStop(1,'rgba(255, 255, 255, 0)');
     dctx.fillStyle = gdot;
     dctx.beginPath();
     dctx.arc(16, 16, 14, 0, Math.PI * 2);
