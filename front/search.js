@@ -1,5 +1,5 @@
 // /front/search.js
-// PublicPixels 전체 화면 검색 오버레이
+// Seungjin Jung 전체 화면 검색 오버레이
 
 export function ensureSearchPanel() {
   if (window.__ppSearchInit) return true;
@@ -9,7 +9,7 @@ export function ensureSearchPanel() {
   }
 
   if (!Array.isArray(window.SEARCH_SOURCES) || window.SEARCH_SOURCES.length === 0) {
-    const ROOT = location.pathname.startsWith("/PublicPixels/") ? "/PublicPixels" : "";
+    const ROOT = "";
     window.SEARCH_SOURCES = [
       `${ROOT}/archive/artworks.json`,
       `${ROOT}/pixelshop/shop.json`,
@@ -161,9 +161,9 @@ export function ensureSearchPanel() {
 
   const DEMO = [
     { title: "SJ1",                 url: "/about/",                             image: "/front/SJ1.png" },
-    { title: "Still, Life goes on", url: "/archive/works/still-life-goes-on/",  image: "/front/recstill.png" },
-    { title: "Rent-a-JJ Chat",      url: "/pixelshop/shop/rent-a-jjchat/",      image: "/front/jjchat.png" },
-    { title: "Share My Data", url: "/studiolog/log/202708/",   image: "/front/CN202708.png" },
+    { title: "Still, Life goes on", url: "/archive/works/still-life-goes-on/",  image: "/front/recstill.webp" },
+    { title: "Rent-a-JJ Chat",      url: "/pixelshop/shop/rent-a-jjchat/",      image: "/front/jjchat.webp" },
+    { title: "Share My Data", url: "/studiolog/log/202708/",   image: "/front/CN202708.webp" },
   ];
 
   function renderDemo() {
