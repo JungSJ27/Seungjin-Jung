@@ -17,7 +17,7 @@
   --angle: 242deg;
   --left-light: #809fff42;   /* 마지막 두 자리는 투명도, 00이면 꺼짐 */
   --right-light: #171a44d6;
-  --top-light: #f2c0cb;
+  --top-light: #e6c7ce;
   --bottom-shadow: #080d3196;
   --mobile-light: #8fdb9ee0;
   --noise-opacity: 0.07;     /* 0 ~ 1 */
@@ -98,17 +98,20 @@
 .archive-view #scene:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 
 
+#scene .sprayTag{position:absolute;inset:auto;left:auto;bottom:auto;height:auto;max-width:none;z-index:2;pointer-events:none}
+#scene[data-spray=yes] :is(#heading,#mobileHeading){display:none!important}
+#scene :is(#label,#mobileLabel){z-index:3}
 /* PC */
 
 .archive-view #label {
-  --text-x: 95.3%;
-  --text-y: 50.9%;
-  --title-size: 18px;
-  --subtitle-size: 12px;
+  --text-x: 94.3%;
+  --text-y: 89.2%;
+  --title-size: 21.5px;
+  --subtitle-size: 14.5px;
   --title-color: #2d3852;
   --title-weight: 600;
   --title-spacing: 0.125em;
-  --subtitle-color: #0c1835;
+  --subtitle-color: #ffffff;
   --subtitle-weight: 150;
   --subtitle-spacing: 0.014em;
   --indent: 0em;
@@ -122,20 +125,20 @@
 /* 모바일 */
 
 .archive-view #mobileLabel {
-  --text-x: 18.8%;
-  --text-y: 81.7%;
+  --text-x: 85.2%;
+  --text-y: 90.7%;
   --title-size: 16px;
   --subtitle-size: 11.5px;
   --title-color: #0e1b3a;
   --title-weight: 350;
   --title-spacing: 0.11em;
-  --subtitle-color: #0c1835;
+  --subtitle-color: #ffffff;
   --subtitle-weight: 150;
   --subtitle-spacing: -0.02em;
   --indent: 0em;
   --gap: 0.6em;
   --leading: 1.32;
-  text-align: left;
+  text-align: right;
   font-family: Pretendard, Arial, sans-serif;
 }
 .archive-view #mobileLabel > span:last-child {padding-right:0em}
