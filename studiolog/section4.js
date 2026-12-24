@@ -15,7 +15,7 @@ const NEWS = [
   },
 
   {
-    hero: "studiolog/secass4/NewsAfterlives.jpg",
+    hero: "studiolog/secass4/NewsAfterlives.webp",
     href: "studiolog/log/202505.N2/",
     bg: "#0a0a0a",
     title: "Afterlives",
@@ -25,7 +25,7 @@ const NEWS = [
     rw:6, rh:7, shift:0
   },
       {
-    hero: "studiolog/secass4/NewsMetaMorphosis.png",
+    hero: "studiolog/secass4/NewsMetaMorphosis.webp",
     href: "studiolog/log/202505.N1/",
     bg:   "#0a0a0a",
     title: "Meta-Morphosis",
