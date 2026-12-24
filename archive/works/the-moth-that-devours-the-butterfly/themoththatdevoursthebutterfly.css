@@ -10,11 +10,12 @@ body[data-page="log"] .art-main::before {
 /* ===============================================
    GLOBAL PAGE BODY
 =============================================== */
-body {
+body[data-page="log"] {
   margin: 0;
   font-family: "Inter", "Pretendard", system-ui, -apple-system,
                "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-  background: #fff;
+  background: transparent !important;
+  isolation: isolate;
   color: #111;
 }
 
@@ -152,17 +153,19 @@ header.header-hidden {
 }
 
 /* BACKGROUND */
-.bg {
+body[data-page="log"] > .bg {
   position: fixed;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
   background-image: url("https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/themoththatdevoursthebutterfly/%E1%84%89%E1%85%A5%E1%86%BC%E1%84%80%E1%85%B2%E1%86%AB%E1%84%80%E1%85%AA%E1%86%AB%E1%84%83%E1%85%A2-POLY-2-%E1%84%8B%E1%85%AE%E1%86%AF%E1%84%83%E1%85%A9%E1%84%87%E1%85%B5-1YD-%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%89%E1%85%B3%E1%86%BC%E1%84%8C%E1%85%B5%E1%86%AB(4).webp");
   background-size: cover;
   background-position: center;
 }
 
 /* PAGE */
-.page {
+body[data-page="log"] > main.page {
+  background: transparent !important;
   min-height: 100svh;
   display: flex;
   flex-direction: column;

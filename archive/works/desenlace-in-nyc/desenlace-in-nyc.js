@@ -57,7 +57,12 @@
       isDown = false;
     });
 
-    window.addEventListener("load", scaleCanvasToViewportHeight);
+    // HTML 하단에서 실행되므로 미디어 로딩을 기다릴 필요가 없습니다.
+    scaleCanvasToViewportHeight();
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(scaleCanvasToViewportHeight);
+      observer.observe(viewport);
+    }
     window.addEventListener("resize", scaleCanvasToViewportHeight);
     viewport.addEventListener("wheel", wheelToHorizontal, { passive: false });
   }
