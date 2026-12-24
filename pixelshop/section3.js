@@ -5,13 +5,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1) 데이터
   const BASE_DIR = 'pixelshop/secass3';
   const FILES = [
-    { id: 6, name: 'img6.png',         alt: 'Necklace' },
-    { id: 7, name: 'Sequence07.mp4',   alt: 'Reel 07',  poster: 'Sequence07.png' }, // video
-    { id: 3, name: 'img3.png',         alt: 'Scrunchie' },
-    { id: 4, name: 'img4.png',         alt: 'Scrunchie' },
-    { id: 5, name: 'Sequence05.mp4',   alt: 'Necklace', poster: 'Sequence05.png' },         // video
-    { id: 2, name: 'Sequence02.mp4',   alt: 'Robe', poster: 'Sequence02.png'},             // video
-    { id: 1, name: 'img1.png',         alt: 'Robe' },
+    { id: 6, name: 'img6.webp',         alt: 'Necklace' },
+    { id: 7, name: 'Sequence07.mp4',   alt: 'Reel 07',  poster: 'Sequence07.webp' }, // video
+    { id: 3, name: 'img3.webp',         alt: 'Scrunchie' },
+    { id: 4, name: 'img4.webp',         alt: 'Scrunchie' },
+    { id: 5, name: 'Sequence05.mp4',   alt: 'Necklace', poster: 'Sequence05.webp' },         // video
+    { id: 2, name: 'Sequence02.mp4',   alt: 'Robe', poster: 'Sequence02.webp'},             // video
+    { id: 1, name: 'img1.webp',         alt: 'Robe' },
   ];
   const ITEMS = FILES.map((f, i) => ({
     id: f.id ?? (i + 1),

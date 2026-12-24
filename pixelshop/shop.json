@@ -5,7 +5,7 @@
     "price": 69.90,
     "category": "Wearable",
     "color": "Red",
-    "thumb": { "src": "/pixelshop/secass3/TMR.png", "alt": "Night robe" },
+    "thumb": { "src": "/pixelshop/secass3/TMR.webp", "alt": "Night robe" },
     "href": "/pixelshop/shop/robe.n1/",
     "created": "2023-05"
   },
@@ -15,7 +15,7 @@
     "price": 69.90,
     "category": "Wearable",
     "color": "Red",
-    "thumb": { "src": "/pixelshop/secass3/TWR.png", "alt": "Night Robe" },
+    "thumb": { "src": "/pixelshop/secass3/TWR.webp", "alt": "Night Robe" },
     "href": "/pixelshop/shop/robe.n2/",
     "created": "2023-05"
   },
@@ -25,7 +25,7 @@
     "price": 69.90,
     "category": "Wearable",
     "color": "Blue",
-    "thumb": { "src": "/pixelshop/secass3/TWR_Blue.png", "alt": "Night Robe" },
+    "thumb": { "src": "/pixelshop/secass3/TWR_Blue.webp", "alt": "Night Robe" },
     "href": "/pixelshop/shop/robe.n3/",
     "created": "2023-05"
   },
@@ -35,7 +35,7 @@
     "price": 19.90,
     "category": "Accessories",
     "color": "Blue",
-    "thumb": { "src": "/pixelshop/secass3/TBS.png", "alt": "Scrunchie" },
+    "thumb": { "src": "/pixelshop/secass3/TBS.webp", "alt": "Scrunchie" },
     "href": "/pixelshop/shop/scrunchie.n1/",
     "created": "2024-06"
   },
@@ -45,7 +45,7 @@
     "price": 19.90,
     "category": "Accessories",
     "color": "Red",
-    "thumb": { "src": "/pixelshop/secass3/TRS.png", "alt": "Scrunchie" },
+    "thumb": { "src": "/pixelshop/secass3/TRS.webp", "alt": "Scrunchie" },
     "href": "/pixelshop/shop/scrunchie.n2/",
     "created": "2024-06"
   },
@@ -55,7 +55,7 @@
     "price": 39.90,
     "category": "Objects",
     "color": "Transparent",
-    "thumb": { "src": "/pixelshop/secass3/TRJ.png", "alt": "Rent-a-JJ Chat" },
+    "thumb": { "src": "/pixelshop/secass3/TRJ.webp", "alt": "Rent-a-JJ Chat" },
     "href": "/pixelshop/shop/rent-a-jjchat/",
     "created": "2025-10"
   },
@@ -65,7 +65,7 @@
     "price": 15.50,
     "category": "Accessories",
     "color": "Red",
-    "thumb": { "src": "/pixelshop/secass3/THN.png", "alt": "Heart Necklace" },
+    "thumb": { "src": "/pixelshop/secass3/THN.webp", "alt": "Heart Necklace" },
     "href": "/pixelshop/shop/heart-necklace/",
     "created": "2024-05"
   },
@@ -75,7 +75,7 @@
     "price": 39.90,
     "category": "Accessories",
     "color": "Silver",
-    "thumb": { "src": "/pixelshop/secass3/TMN.png", "alt": "Moth Necklace" },
+    "thumb": { "src": "/pixelshop/secass3/TMN.webp", "alt": "Moth Necklace" },
     "href": "/pixelshop/shop/moth-necklace/",
     "created": "2023-06"
   }
