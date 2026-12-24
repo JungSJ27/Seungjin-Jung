@@ -99,61 +99,12 @@ header,
   height: 24px;
 }
 
-
-/* ===============================================
-   MODAL TYPOGRAPHY
-=============================================== */
-
-.modal-lang {
-  margin-bottom: 30px;
-}
-
-.modal-lang:last-child {
-  margin-bottom: 0;
-}
-
-/* title */
-.modal-lang h1 {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  margin: 0 0 12px;
-}
-
-/* meta + divider bar */
-.modal-lang .meta {
-  font-size: 13px;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.72);
-
-  margin-bottom: 40px;
-  padding-bottom: 8px;
-
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22); /* 🔥 media bar */
-}
-
-/* description */
-.modal-lang .desc {
-  font-size: 14px;
-  line-height: 1.65;
-  opacity: 0.95;
-  margin: 0px;
-}
-
-/* Korean tone */
-.modal-lang.kr {
-  opacity: 0.85;
-}
-
-.modal-lang.kr .desc {
-  font-size: 13px;
-  line-height: 1.85;
-  letter-spacing: -0.01em;
-}
 /* ===============================================
    SINGLE IMAGE LAYOUT
 =============================================== */
 
+.single-art, .image-stage, .fullscreen-content { box-sizing: border-box; }
+.image-stage picture { display: contents; }
 .single-art {
   min-height: 100vh;
   padding-top: 60px;
@@ -224,10 +175,12 @@ header,
 .fullscreen-modal.show {
   opacity: 1;
   pointer-events: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .fullscreen-bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
 }
@@ -239,6 +192,7 @@ header,
   margin: 0 auto;
 
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: var(--modal-header-offset);
   padding-bottom: 80px;
   padding-left: 24px;
@@ -293,200 +247,44 @@ header,
   line-height: 1.85;
   letter-spacing: -0.01em;
 }
-
-/* ===============================================
-   MOBILE
-=============================================== */
-
-@media (max-width: 768px) {
-
-  :root {
-    --modal-header-offset: 80px;
-  }
-
-  body {
-    overflow: hidden;
-  }
-
-  /* hide floats */
-  .float-image {
-    display: none;
-  }
-
-  .single-art {
-    height: 100dvh;
-    padding-top: 40px;
-    align-items: flex-start;
-  }
-
-  .image-stage {
-    height: calc(100dvh - 62px);
-    padding-top: 6vh;
-  }
-
-  .main-image {
-    width: 92vw;
-    max-height: 78vh;
-  }
-
-  .fullscreen-content {
-    justify-content: flex-start;
-    height: 100dvh;
-    min-height: 0;
-    padding-left: 40px;
-    padding-right: 40px;
-    padding-bottom: calc(120px + env(safe-area-inset-bottom));
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .modal-lang {
-    margin-bottom: 48px;
-  }
-
-  .modal-lang.en {
-    margin-bottom: 28px;
-  }
-}
-
-@media (max-width: 1300px) {
-  .float-image {
-    display: none;
-  }
-}
-
-/* ===============================================
-   MOBILE TWEAK
-=============================================== */
-
-@media (max-width: 768px) {
-  :root {
-    --modal-header-offset: 80px;
-  }
-
-  .fullscreen-content {
-    justify-content: flex-start;
-
-    height: 100dvh;              /* 핵심 */
-    min-height: 0;               /* min-height 영향 제거 */
-    box-sizing: border-box;
-
-    padding-top: var(--modal-header-offset);
-    padding-left: 40px;
-    padding-right: 40px;
-
-    padding-bottom: calc(120px + env(safe-area-inset-bottom)); /* 하단 여백 */
-    overflow-y: auto;            /* 핵심 */
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-  }
-
-  .modal-lang {
-    margin-bottom: 48px;
-  }
-}
-
-@media (max-width: 768px) {
-  /* 페이지 자체 스크롤 제거 */
-  body {
-    overflow: hidden;
-  }
-
-  .single-art {
-    height: 100dvh;
-    padding-top: 72px; /* 모바일 헤더 높이 */
-    padding-bottom: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .image-stage {
-    width: 100%;
-    height: calc(100dvh - 72px);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .main-image {
-    max-width: 92vw;
-    max-height: 82vh;
-    object-fit: contain;
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    overflow: hidden;
-  }
-
-  .single-art {
-    height: 100dvh;
-    padding-top: 62px; /* 헤더 */
-    padding-bottom: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* 🔥 중앙 → 위 */
-  }
-
-  .modal-lang.en {
-    margin-bottom: 28px; /* ← 여기 숫자 조절 */
-  }
-  
-  .image-stage {
-    width: 100%;
-    height: calc(100dvh - 72px);
-
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-
-    padding-top: 20vh; /* 🔥 이 값으로 위치 미세조정 */
-  }
-
-  .main-image {
-    max-width: 92vw;
-    max-height: 78vh; /* 살짝 줄여서 여백 확보 */
-    object-fit: contain;
-  }
-}
-
-
-/* ===============================================
-   3D BUTTERFLY SWARM – OVERLAY
-=============================================== */
-
+.image-stage:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.fullscreen-content:focus { outline: none; }
 .bt-swarm {
   position: fixed;
   inset: 0;
-  z-index: 40;           /* ambient moth 위 */
-  pointer-events: none;  /* 클릭 방해 X */
-}
-
-.bt-butterfly {
-  position: fixed;
-  width: 180px;
-  height: 180px;
-  left: 0;
-  top: 0;
-  will-change: transform;
+  z-index: 2000;
+  overflow: hidden;
   pointer-events: none;
+  opacity: .92;
 }
-
-.bt-butterfly model-viewer {
-  width: 100%;
-  height: 100%;
-  background: transparent;
-
-  /* 🔴 빨강 느낌 강제 */
-  filter: saturate(1.9) hue-rotate(-20deg) contrast(1.15);
-
-  /* 살짝 빛 번짐 */
-  opacity: 0.92;
+.bt-swarm canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 1300px) {
+  .float-image { display: none; }
 }
-
-
+@media (max-width: 768px) {
+  :root { --modal-header-offset: 80px; }
+  .single-art {
+    min-height: 100svh;
+    padding: 62px 0 10px;
+    align-items: flex-start;
+  }
+  .image-stage {
+    height: calc(100svh - 72px);
+    padding-top: min(20svh, 22vw);
+    align-items: flex-start;
+  }
+  .main-image { width: 88vw; max-height: 100%; }
+  .fullscreen-content {
+    justify-content: flex-start;
+    padding: var(--modal-header-offset) clamp(22px, 10vw, 40px)
+      calc(120px + env(safe-area-inset-bottom));
+  }
+  .modal-lang.en { margin-bottom: 28px; }
+}
+@media (max-height: 520px) {
+  .image-stage { padding-top: 0; align-items: center; }
+  .main-image { max-height: calc(100svh - 82px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fullscreen-modal { transition: none; }
+}

@@ -57,68 +57,46 @@ window.addEventListener("load", () => {
   );
 });
 
-/* =======================================================
-   VIDEO PLAYBACK (iOS + Mobile SAFE, no blank, no crash)
-======================================================= */
-
+// Cloudflare R2 video sources.
 function initVideoPlayback() {
-  const video = document.getElementById("peonyVideo");
-  const wrapper = document.querySelector(".split-video");
-  if (!video || !wrapper) return;
-
-  wrapper.classList.remove("video-failed");
-  wrapper.classList.remove("is-playing");
-
-  const isIOS =
-    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-
-  video.muted = true;
-  video.setAttribute("muted", "");
-  video.setAttribute("playsinline", "");
-  video.setAttribute("webkit-playsinline", "");
-  video.playsInline = true;
-
-  video.preload = isIOS ? "metadata" : "auto";
-
-  let hasTriedPlay = false;
-
-  const playOnce = async () => {
-    if (hasTriedPlay) return;
-    hasTriedPlay = true;
-
-    try {
-      await video.play();
-      // 여기서는 is-playing 붙이지 말기
-    } catch (err) {
-      // 실패해도 fallback 유지
-    }
+  const video = document.querySelector('#peonyVideo');
+  const mobile = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  const vp9 = video.canPlayType('video/webm; codecs="vp9"');
+  const videoURLs = {
+    mp4: 'https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/peony-smelling%20moth/peony.mp4',
+    webm: 'https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/peony-smelling%20moth/peony.webm'
   };
+  const sources = mobile || !vp9 ? ['mp4','webm'] : ['webm','mp4'];
+  let source = 0;
+  video.muted = true;
 
-  // 실제 프레임이 재생될 때만 포스터 숨김
-  video.addEventListener("playing", () => {
-    wrapper.classList.add("is-playing");
+  function resume() {
+    if (!document.hidden && video.paused && video.src) {
+      video.play().catch(() => {
+        // If autoplay is blocked, retry on the next user gesture.
+      });
+    }
+  }
+
+  function loadSource() {
+    video.src = videoURLs[sources[source]];
+    resume();
+  }
+
+  video.addEventListener('error', () => {
+    if (++source < sources.length) loadSource();
+    else {
+      video.removeAttribute('src');
+      video.load();
+    }
   });
-
-  video.addEventListener("pause", () => {
-    wrapper.classList.remove("is-playing");
-  });
-
-  // iOS 포함: "비디오 영역"을 누르면 재생 시도
-  const tryStart = () => playOnce();
-  wrapper.addEventListener("click", tryStart, { passive: true });
-  wrapper.addEventListener("touchstart", tryStart, { passive: true });
-
-  // 데스크톱은 로드 직후 1회 시도
-  if (!isIOS) playOnce();
-
-  // 진짜 에러일 때만 fail
-  video.addEventListener(
-    "error",
-    () => {
-      wrapper.classList.add("video-failed");
-      wrapper.classList.remove("is-playing");
-    },
-    { once: true }
-  );
+  document.addEventListener('visibilitychange', resume);
+  document.addEventListener('click', resume, { passive: true });
+  window.addEventListener('pageshow', resume);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) resume();
+    }).observe(video);
+  }
+  loadSource();
 }

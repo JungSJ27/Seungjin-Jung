@@ -15,17 +15,12 @@
 
 
   <!-- Page CSS -->
-  <link rel="stylesheet" href="peony-moth.css">
+  <link rel="stylesheet" href="peony-moth.css?v=loop1">
 
-  <!-- model-viewer (한 번만) -->
-  <script
-    type="module"
-    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-  </script>
-
+  <script defer src="./peony-moth.js?v=loop1"></script>
   <!-- Header Loader -->
   <script src="/front/headerLoader.js" defer></script>
-  <script type="module" src="peony-moth.js"></script>
+
 
 </head>
 
@@ -37,7 +32,7 @@
 
 
   <!-- LIST BUTTON -->
-  <div class="list-toggle" onclick="location.href='/archive/'">
+  <a class="list-toggle" href="/archive/" aria-label="Archive">
     <svg viewBox="0 0 24 24" class="ic-list">
       <g fill="none" stroke="currentColor" stroke-width="1.6">
         <line x1="4" y1="6"  x2="20" y2="6"/>
@@ -45,30 +40,13 @@
         <line x1="4" y1="18" x2="20" y2="18"/>
       </g>
     </svg>
-  </div>
+  </a>
 
     <!-- SPLIT LAYOUT -->
     <main class="split-wrap">
     <section class="split-video">
-      <video
-        id="peonyVideo"
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/peony-smelling%20moth/Sequence%2001.00_00_00_00.Still001.webp"
-      >
-        <source
-          src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/peony-smelling%20moth/peony-smelling%20moth.mp4"
-          type="video/mp4"
-        />
-      </video>
-
-      <img
-        class="video-fallback"
-        src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/peony-smelling%20moth/Sequence%2001.00_00_00_00.Still001.webp"
-        alt="A moth drawn to the scent of peonies"
-      />
+      <video id="peonyVideo" autoplay muted loop playsinline preload="auto"
+        poster="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/peony-smelling%20moth/poster.webp" aria-label="A moth drawn to the scent of peonies"></video>
     </section>
 
 
@@ -100,7 +78,7 @@
 
       
 
-            <p class="text kor">
+            <p class="text kor" lang="ko">
                 신라 최초의 여왕인 선덕여왕의 재위 시절, 당 태종은 나비가 없는 모란 그림을 선물했다. 동아시아 회화 전통에서 모란과 나비는 늘 함께 등장하는 상징으로, 생명력과 아름다움을 의미한다. 나비가 제거된 이 그림은 결혼하지 않은 여왕을 ‘향기 없는 꽃’에 비유한 모욕적인 메시지였다.
             <br><br>
                 이 작업은 나비 대신 나방의 형상을 통해 그 서사를 전복한다. 나비가 시각에 의존한다면, 나방은 향을 따라 움직인다. 모란의 향을 감지하는 나방은 외형이나 사회적 편견을 넘어 진정한 가치를 인식하는 여성적 힘을 상징하며, 직관과 회복력을 바탕으로 한 또 다른 인식의 방식을 제시한다.

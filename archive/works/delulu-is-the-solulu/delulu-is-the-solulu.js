@@ -5,8 +5,8 @@
 ========================= */
 
 const videos = [
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/delulu-is-the-solulu/G_23FA_dda610sec1(or%202)_JJ_SavvyA_OnurM_LuizaV_deluluisthesolulu.mp4",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/delulu-is-the-solulu/G_23FA_dda610sec1(or%202)_JJ_SavvyA_OnurM_LuizaV_deluluisthesolulu(2).mp4"
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/delulu-is-the-solulu/delulu-01.mp4",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/delulu-is-the-solulu/delulu-02.mp4"
 ];
 
 const captions = [
@@ -223,7 +223,12 @@ const renderer = new THREE.WebGLRenderer({
   antialias: true
 });
 
-renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+// Limit pixel count on Retina displays and mobile.
+function updateResolution() {
+  const cap = window.innerWidth <= 768 ? 1.25 : 1.5;
+  renderer.setPixelRatio(Math.min(cap, window.devicePixelRatio || 1));
+}
+updateResolution();
 renderer.setSize(window.innerWidth, window.innerHeight);
 
 const scene = new THREE.Scene();
@@ -298,21 +303,15 @@ const glbs = [
   "./knife.glb"
 ];
 
-// 🔥 모델 개수 (확실히 많게)
-glbs.forEach((path) => {
-  const count = 3 + Math.floor(Math.random() * 3); // 4–6개
-  for (let i = 0; i < count; i++) {
-    addFloater(path);
-  }
+// Load each model once. Clones share geometry but retain individual materials.
+glbs.forEach(path => {
+  const count = 3 + Math.floor(Math.random() * 3);
+  loader.load(path, gltf => {
+    for (let i = 0; i < count; i++) addFloater(gltf.scene.clone(true));
+  }, undefined, error => console.warn("GLB load failed", path, error));
 });
 
-/* =========================
-   ADD FLOATER
-========================= */
-
-function addFloater(path) {
-  loader.load(path, (gltf) => {
-    const obj = gltf.scene;
+function addFloater(obj) {
     const mat = makeMaterial();
 
     obj.traverse((c) => {
@@ -362,32 +361,31 @@ function addFloater(path) {
 
     scene.add(obj);
     floaters.push(obj);
-  });
 }
 
 /* =========================
    ANIMATION
 ========================= */
 
-function animate(t) {
-  t *= 0.001;
-
-  for (const o of floaters) {
-    o.position.y += Math.sin(t + o.userData.seed) * o.userData.drift;
-    o.position.x += Math.cos(t * 0.7 + o.userData.seed) * o.userData.drift * 0.55;
-
-    o.position.y +=
-      Math.sin(t * 1.8 + o.userData.seed * 2.1) * o.userData.wobble;
-
-    o.rotation.y += 0.0009;
-    o.rotation.x += 0.00065;
-  }
-
-  renderer.render(scene, camera);
+// Keep the same motion at different display refresh rates.
+let lastFrame = 0;
+function animate(now) {
   requestAnimationFrame(animate);
+  const elapsed = now - lastFrame;
+  if (elapsed < 1000 / 30 - 0.8) return;
+  const step = Math.min(elapsed, 66.67) * .06;
+  lastFrame = now;
+  const t = now * .001;
+  for (const o of floaters) {
+    const {seed, drift, wobble} = o.userData;
+    o.position.y += step * (Math.sin(t + seed) * drift + Math.sin(t * 1.8 + seed * 2.1) * wobble);
+    o.position.x += step * Math.cos(t * .7 + seed) * drift * .55;
+    o.rotation.y += step * .0009;
+    o.rotation.x += step * .00065;
+  }
+  renderer.render(scene, camera);
 }
-
-animate();
+requestAnimationFrame(animate);
 
 /* =========================
    RESIZE
@@ -396,5 +394,6 @@ animate();
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
+  updateResolution();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });

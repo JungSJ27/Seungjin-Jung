@@ -1,308 +1,196 @@
-/* =======================================================
-   PAGE INIT
-======================================================= */
+(() => {
+  'use strict';
 
-window.addEventListener("DOMContentLoaded", () => {
-  // headerLoader가 header를 DOM에 넣은 다음 프레임에 실행
-  requestAnimationFrame(() => {
-    initHeaderScroll();
-  });
+  // 나비 설정. speed는 60Hz 기준 기존 속도, wingRate는 원본 애니메이션 배속.
+  const settings = {
+    count: { desktop: 10, mobile: 5, low: 3 },
+    size: [80, 150],
+    speed: 0.2,
+    wingRate: 0.4,
+    rotation: { x: 30, y: 20, z: 80 },
+    followMotion: true,
+    rgba: [0.4, 0.4, 0.4, 0.4],
+    model: './BT1.glb'
+  };
 
-  initVideoFade();
-  initImageSlider();
-});
+  const stage = document.querySelector('#openModal');
+  const overlay = document.querySelector('#fullscreenModal');
+  const content = overlay.querySelector('.fullscreen-content');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  let mode = '', suppressHover = false;
 
-/* =======================================================
-   HEADER SHOW / HIDE  (scroll up = show, scroll down = hide)
-======================================================= */
-
-window.addEventListener("load", () => {
-  // headerLoader로 include된 헤더 잡기
-  const header =
-    document.querySelector("header.pp-header") ||
-    document.querySelector(".pp-header") ||
-    document.querySelector("header");
-  const listToggle = document.querySelector(".list-toggle");
-
-  if (!header) return;
-
-  function applyHidden(isHidden) {
-    if (isHidden) {
-      header.classList.add("header-hidden");
-      if (listToggle) listToggle.classList.add("header-hidden");
-    } else {
-      header.classList.remove("header-hidden");
-      if (listToggle) listToggle.classList.remove("header-hidden");
-    }
+  function show(next) {
+    const old = mode;
+    mode = next;
+    overlay.classList.toggle('show', !!mode);
+    overlay.setAttribute('aria-hidden', String(!mode));
+    stage.setAttribute('aria-expanded', String(!!mode));
+    if (mode && !old) overlay.scrollTop = 0;
+    if (mode === 'keyboard') content.focus({preventScroll:true});
+    if (!mode && old === 'keyboard') stage.focus({preventScroll:true});
   }
+  // Use the original image bounds even when the overlay is above the pointer.
+  document.addEventListener('pointermove', e => {
+    if (!hover.matches || e.pointerType !== 'mouse' || (mode && mode !== 'hover')) return;
+    const r = stage.getBoundingClientRect();
+    const inside = e.clientX >= r.left && e.clientX <= r.right &&
+      e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!inside) {
+      suppressHover = false;
+      if (mode) show('');
+    } else if (!mode && !suppressHover) show('hover');
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    if (mode === 'hover') show('');
+    suppressHover = false;
+  });
+  stage.addEventListener('click', () => show('tap'));
+  overlay.addEventListener('click', () => {
+    if (window.getSelection()?.toString()) return;
+    suppressHover = true;
+    show('');
+  });
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      show('keyboard');
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (mode && (e.key === 'Escape' || e.key === 'Tab')) {
+      suppressHover = true;
+      show('');
+    }
+  });
 
   let lastY = window.scrollY;
-
-  // 첫 로딩 시 상태
-  if (window.scrollY > 10) applyHidden(true);
-  else applyHidden(false);
-
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-
-    // 맨 위 근처면 항상 보이게
-    if (y < 10) {
-      applyHidden(false);
-      lastY = y;
-      return;
-    }
-
-    // 스크롤 방향에 따라 토글
-    if (y < lastY - 2) {
-      // 위로 스크롤 = 보이기
-      applyHidden(false);
-    } else if (y > lastY + 2) {
-      // 아래로 스크롤 = 숨기기
-      applyHidden(true);
-    }
-
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY);
+    if (y > 10 && Math.abs(y - lastY) < 3) return;
+    document.querySelectorAll('header, .list-toggle').forEach(el =>
+      el.classList.toggle('header-hidden', y > 10 && y > lastY));
     lastY = y;
-  });
-});
+  }, {passive:true});
 
+  async function swarm() {
+    const host = document.querySelector('#bt-swarm');
+    const [T, {GLTFLoader}] = await Promise.all([
+      import('./vendor/three.module.min.js'), import('./vendor/GLTFLoader.js')
+    ]);
+    const gltf = await new GLTFLoader().loadAsync(settings.model);
+    const low = navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2;
+    const mobile = matchMedia('(max-width: 768px), (pointer: coarse)');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const renderer = new T.WebGLRenderer({alpha:true, antialias:!low, powerPreference:'low-power'});
+    renderer.setClearColor(0, 0);
+    const scene = new T.Scene();
+    const camera = new T.OrthographicCamera(-1,1,1,-1,1,3000);
+    camera.position.z = 1500;
+    const light = new T.DirectionalLight(0xffffff, 2.4);
+    light.position.set(3,5,6);
+    scene.add(light, new T.HemisphereLight(0xffffff,0xd1c9ff,1.8));
 
-/* ===============================================
-   CONDENSED PAGE – INFO MODAL
-   Desktop: hover
-   Mobile: tap toggle (scroll safe)
-=============================================== */
-document.addEventListener("DOMContentLoaded", () => {
-  const imageStage = document.querySelector(".image-stage");
-  const modal = document.getElementById("fullscreenModal");
-  if (!imageStage || !modal) return;
-
-  const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-
-  let isOpen = false;
-
-  function setModal(open) {
-    isOpen = open;
-    modal.classList.toggle("show", isOpen);
-    modal.setAttribute("aria-hidden", String(!isOpen));
-  }
-
-  /* DESKTOP – HOVER 유지 */
-  if (!isTouch) {
-    imageStage.addEventListener("mouseenter", () => setModal(true));
-    imageStage.addEventListener("mouseleave", () => setModal(false));
-    return;
-  }
-
-  /* MOBILE – TAP OPEN and TAP CLOSE, SCROLL SAFE */
-  let sx = 0, sy = 0, moved = false;
-
-  document.addEventListener("touchstart", (e) => {
-    const t = e.touches && e.touches[0];
-    if (!t) return;
-    sx = t.clientX;
-    sy = t.clientY;
-    moved = false;
-  }, { passive: true });
-
-  document.addEventListener("touchmove", (e) => {
-    const t = e.touches && e.touches[0];
-    if (!t) return;
-    const dx = Math.abs(t.clientX - sx);
-    const dy = Math.abs(t.clientY - sy);
-    if (dx > 8 || dy > 8) moved = true;
-  }, { passive: true });
-
-  document.addEventListener("touchend", (e) => {
-    if (moved) return;
-
-    const target = e.target;
-
-    /* 헤더나 리스트 버튼은 항상 클릭 가능 */
-    if (target.closest("header") || target.closest(".list-toggle")) return;
-
-    /* 모달이 닫혀있을 때는 사진 터치만 열기 */
-    if (!isOpen) {
-      if (target.closest(".image-stage")) setModal(true);
-      return;
-    }
-
-    /* 모달이 열려있을 때는 탭이면 닫기
-       링크는 예외로 두고 싶으면 아래 한 줄 유지
-    */
-    if (target.closest("a")) return;
-
-    setModal(false);
-  }, { passive: true });
-});
-
-
-/* =======================================================
-   BUTTERFLY SWARM (GLB) – CONTROLLABLE XYZ ROTATION
-======================================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-  initButterflySwarm();
-});
-
-function initButterflySwarm() {
-  const host = document.getElementById("bt-swarm");
-  if (!host) return;
-
-  /* ===============================
-     🎛️ CONTROLS (여기만 만지면 됨)
-  =============================== */
-
-  const COUNT = 10;
-  const MODEL_SRC = "./BT1.glb";
-
-  // 속도 (너 값 0.05는 너무 느려서 방향 느낌이 거의 안 보임)
-  const SPEED = 0.2;
-
-  const SIZE_MIN = 80;
-  const SIZE_MAX = 150;
-
-  // 🔴 빨간색 (RGBA)
-  const RED_COLOR = [0.4, 0.4, 0.4, 0.4];
-
-  // ✅ 너가 원하는 “앞뒤/상하/좌우 회전” 컨트롤
-  const ROT = {
-    x: 30,      // 위아래 뒤집기: 180 해보면 확 바뀜
-    y: 20,    // 앞뒤 뒤집기: 0 ↔ 180
-    z: 80       // 자체 틀기
-  };
-
-  // 이동 방향에 따라 추가로 기울일지
-  const FOLLOW_MOTION = {
-    enabled: true,
-    amount: 1.0  // 0이면 완전 고정, 1이면 이동방향 완전 반영
-  };
-
-  /* ===============================
-     SETUP
-  =============================== */
-
-  let W = window.innerWidth;
-  let H = window.innerHeight;
-
-  const butterflies = [];
-  const rand = (a, b) => a + Math.random() * (b - a);
-
-  host.style.position = "fixed";
-  host.style.inset = "0";
-  host.style.pointerEvents = "none";
-  host.style.zIndex = "2000";
-
-  /* ===============================
-     CREATE ONE BUTTERFLY
-  =============================== */
-
-  function createButterfly() {
-    const wrap = document.createElement("div");
-    wrap.className = "bt-butterfly";
-    wrap.style.position = "absolute";
-    wrap.style.left = "0";
-    wrap.style.top = "0";
-    wrap.style.pointerEvents = "none";
-    wrap.style.willChange = "transform";
-
-    const size = rand(SIZE_MIN, SIZE_MAX);
-    wrap.style.width = `${size}px`;
-    wrap.style.height = `${size}px`;
-
-    const mv = document.createElement("model-viewer");
-    mv.src = MODEL_SRC;
-
-    mv.setAttribute("autoplay", "");
-    mv.setAttribute("animation-name", "*");
-    mv.setAttribute("animation-playback-rate", "0.4");
-    mv.setAttribute("interaction-prompt", "none");
-    mv.setAttribute("disable-zoom", "");
-
-    mv.setAttribute("exposure", "1.15");
-    mv.setAttribute("shadow-intensity", "0");
-
-    mv.style.width = "100%";
-    mv.style.height = "100%";
-
-    // ✅ 모델 자체의 “기본 방향”을 mv에 넣어준다 (앞뒤 뒤집기 등)
-    // 이렇게 해두면 매 프레임 wrap을 업데이트해도 기본 방향이 유지됨
-    mv.style.transform = `rotateX(${ROT.x}deg) rotateY(${ROT.y}deg) rotateZ(${ROT.z}deg)`;
-
-    mv.addEventListener("load", () => {
-      const model = mv.model;
-      if (!model) return;
-
-      model.materials.forEach((mat) => {
-        if (!mat.pbrMetallicRoughness) return;
-        mat.pbrMetallicRoughness.setBaseColorFactor(RED_COLOR);
-        mat.pbrMetallicRoughness.setMetallicFactor(0.1);
-        mat.pbrMetallicRoughness.setRoughnessFactor(0.6);
-      });
+    // One shared translucent material avoids a full-screen refraction pass.
+    const [r,g,b,opacity] = settings.rgba;
+    const material = new T.MeshStandardMaterial({
+      color: new T.Color(r,g,b), opacity, transparent:true, depthWrite:false,
+      side:T.DoubleSide, metalness:0.1, roughness:0.6
     });
+    material.forceSinglePass = true;
+    gltf.scene.traverse(node => { if (node.isMesh) node.material = material; });
+    const bounds = new T.Box3().setFromObject(gltf.scene,true);
+    const center = bounds.getCenter(new T.Vector3());
+    const span = Math.max(...bounds.getSize(new T.Vector3()).toArray());
+    const clip = gltf.animations[0];
+    const random = (a,b) => a + (b-a)*Math.random();
+    const rad = T.MathUtils.degToRad;
+    const rotation = settings.rotation;
+    const flock = [];
+    let w=0, h=0, frame=0, last=0;
 
-    wrap.appendChild(mv);
-    host.appendChild(wrap);
-
-    butterflies.push({
-      el: wrap,
-      x: rand(0, W),
-      y: rand(0, H),
-      vx: rand(-2, 2) * SPEED,
-      vy: rand(-2, 2) * SPEED,
-      ax: rand(-0.08, 0.08),
-      ay: rand(-0.08, 0.08),
-    });
-  }
-
-  for (let i = 0; i < COUNT; i++) createButterfly();
-
-  window.addEventListener("resize", () => {
-    W = window.innerWidth;
-    H = window.innerHeight;
-  });
-
-  /* ===============================
-     ANIMATION LOOP
-  =============================== */
-
-  function animate() {
-    const pad = 160;
-
-    for (const b of butterflies) {
-      b.vx += b.ax * SPEED;
-      b.vy += b.ay * SPEED;
-
-      b.vx = Math.max(-4 * SPEED, Math.min(4 * SPEED, b.vx));
-      b.vy = Math.max(-4 * SPEED, Math.min(4 * SPEED, b.vy));
-
-      b.x += b.vx;
-      b.y += b.vy;
-
-      if (b.x < -pad) b.x = W + pad;
-      if (b.x > W + pad) b.x = -pad;
-      if (b.y < -pad) b.y = H + pad;
-      if (b.y > H + pad) b.y = -pad;
-
-      // ✅ 각도 변환 올바르게: 180/PI
-      const motionAngle = Math.atan2(b.vy, b.vx) * (180 / Math.PI);
-
-      // 이동 방향을 얼마나 반영할지
-      const zFollow = FOLLOW_MOTION.enabled
-        ? motionAngle * FOLLOW_MOTION.amount
-        : 0;
-
-      // ✅ wrap은 “위치 + 이동방향 기울기”만 담당 (기본 회전은 mv가 담당)
-      b.el.style.transform =
-        `translate3d(${b.x}px, ${b.y}px, 0) rotateZ(${zFollow}deg)`;
-
-      if (Math.random() < 0.02) {
-        b.ax = rand(-0.12, 0.12);
-        b.ay = rand(-0.12, 0.12);
+    function add() {
+      const pivot = new T.Group();
+      const tilt = new T.Group();
+      const model = gltf.scene.clone(true);
+      model.position.sub(center);
+      tilt.rotation.set(rad(rotation.x),rad(rotation.y),rad(rotation.z),'ZYX');
+      tilt.add(model);
+      pivot.add(tilt);
+      scene.add(pivot);
+      const mixer = new T.AnimationMixer(model);
+      if (clip) {
+        const action = mixer.clipAction(clip);
+        action.time = random(0,clip.duration);
+        action.play();
+        mixer.update(0);
       }
+      flock.push({pivot,mixer,size:random(...settings.size),vx:random(-2,2),
+        vy:random(-2,2),ax:random(-.08,.08),ay:random(-.08,.08),
+        x:Math.random()*w,y:Math.random()*h});
     }
 
-    requestAnimationFrame(animate);
-  }
+    function draw(dt) {
+      const step = dt * 60;
+      for (const f of flock) {
+        if (!f.pivot.visible) continue;
+        f.mixer.update(dt * settings.wingRate);
+        if (Math.random() < 1 - Math.pow(.98,step)) {
+          f.ax=random(-.12,.12); f.ay=random(-.12,.12);
+        }
+        f.vx=T.MathUtils.clamp(f.vx+f.ax*step,-4,4);
+        f.vy=T.MathUtils.clamp(f.vy+f.ay*step,-4,4);
+        const pad=f.size;
+        f.x+=f.vx*step*settings.speed;
+        f.y+=f.vy*step*settings.speed;
+        if (f.x < -pad) f.x=w+pad;
+        if (f.x > w+pad) f.x=-pad;
+        if (f.y < -pad) f.y=h+pad;
+        if (f.y > h+pad) f.y=-pad;
+        f.pivot.position.set(f.x-w/2,f.y-h/2,0);
+        if (settings.followMotion) f.pivot.rotation.z=Math.atan2(f.vy,f.vx);
+      }
+      renderer.render(scene,camera);
+    }
 
-  requestAnimationFrame(animate);
-}
+    function tick(now) {
+      frame=requestAnimationFrame(tick);
+      const elapsed=now-last;
+      if (elapsed < 1000/(low||mobile.matches?30:60)-1) return;
+      last=now;
+      draw(Math.min(.08,elapsed/1000));
+    }
+
+    function refresh() {
+      cancelAnimationFrame(frame);
+      if (document.hidden) return;
+      const oldW=w,oldH=h;
+      w=host.clientWidth; h=host.clientHeight;
+      if (!w || !h) return;
+      if (oldW && oldH) for (const f of flock) {
+        f.x*=w/oldW; f.y*=h/oldH;
+      }
+      camera.left=-w/2; camera.right=w/2;
+      camera.top=h/2; camera.bottom=-h/2;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,low?1:1.5));
+      renderer.setSize(w,h,false);
+      const n=low?settings.count.low:mobile.matches?settings.count.mobile:settings.count.desktop;
+      while (flock.length<n) add();
+      flock.forEach((f,i) => {
+        f.pivot.visible=i<n;
+        f.pivot.scale.setScalar(f.size*(mobile.matches ? 0.72 : 1)/span);
+      });
+      draw(0);
+      last=performance.now();
+      if (!reduced.matches) frame=requestAnimationFrame(tick);
+    }
+    host.append(renderer.domElement);
+    window.addEventListener('resize',refresh);
+    window.addEventListener('pageshow',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    reduced.addEventListener('change',refresh);
+    mobile.addEventListener('change',refresh);
+    refresh();
+  }
+  swarm().catch(error => console.warn('Butterfly overlay unavailable',error));
+})();

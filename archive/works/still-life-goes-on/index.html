@@ -22,12 +22,6 @@
   <!-- Page CSS -->
   <link rel="stylesheet" href="still-life.css">
 
-  <!-- model-viewer (한 번만) -->
-  <script
-    type="module"
-    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-  </script>
-
   <!-- Header Loader -->
   <script src="/front/headerLoader.js" defer></script>
 
@@ -61,7 +55,7 @@
     <!-- VIDEO -->
     <section class="hero-video">
       <div class="video-container">
-        <iframe 
+        <iframe title="Still, Life goes on — video"
           src="https://www.youtube.com/embed/NB8XGl2i_3g?autoplay=0&mute=1&controls=1"
           allowfullscreen
         ></iframe>
@@ -142,7 +136,7 @@
     ============================ -->
     <div class="model-viewer-wrap">
       <model-viewer
-        src="./SLG.glb"
+        src="./SLG.glb" alt="Still, Life goes on — interactive 3D model"
         camera-controls
         auto-rotate
         autoplay
@@ -187,7 +181,7 @@
 
     <!-- FULLSCREEN POPUP -->
     <div id="popup" class="popup">
-      <img id="popup-img" src="">
+      <img id="popup-img" alt="Installation view">
 
       <div class="popup-nav">
         <span class="popup-arrow left">‹</span>

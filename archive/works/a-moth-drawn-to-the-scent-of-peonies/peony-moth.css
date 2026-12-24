@@ -142,34 +142,10 @@ header,
   object-position: center;
 }
 
-/* ===============================
-   FALLBACK IMAGE
-================================ */
 
-.split-video .video-fallback{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-  object-position: center;
-  display: block;
-}
-
-/* 비디오가 실제로 재생되면 숨김 */
-.split-video.is-playing .video-fallback{
-  display: none;
-}
-
-/* ===============================
-   WHEN VIDEO FAILS
-================================ */
-
-.split-video.video-failed video{ display: none; }
-.split-video.video-failed .video-fallback{ display: block; }
-
-
+.split-wrap, .split-wrap * {box-sizing:border-box}
+.split-video, .split-text {min-width:0}
+.list-toggle {color:#222}
 /* ===============================
    RIGHT : TEXT PANEL
 ================================ */
@@ -303,18 +279,17 @@ header,
     width: 100vw;
 
     /* ✅ 비디오는 화면에 꽉 차게 */
-    height: 100svh;
-    min-height: 100svh;
+    height: min(100svh, 150vw);
+    min-height: 0;
     flex: 0 0 auto;
   }
 
-  .split-video video,
-  .split-video .video-fallback{
+  .split-video video{
     width: 100%;
     height: 100%;
 
     /* ✅ 여백 없애기 */
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
   }
 
@@ -338,3 +313,5 @@ header,
   }
 }
 
+
+@media (max-width:900px) and (max-aspect-ratio:2/3){.split-video{height:100svh}.split-video video{object-fit:cover}}

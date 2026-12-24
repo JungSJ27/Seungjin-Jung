@@ -17,12 +17,6 @@
   <!-- Page CSS -->
   <link rel="stylesheet" href="abc.css">
 
-  <!-- model-viewer -->
-  <script
-    type="module"
-    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
-  </script>
-
   <!-- Header loader -->
   <script src="/front/headerLoader.js" defer></script>
 
@@ -54,19 +48,19 @@
   <!-- LEFT: horizontal scroll images -->
   <section class="left-panel">
     <div class="image-track">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc1.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc2.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc3.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc4.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc5.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc6.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc7.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc8.webp">
-      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc9.webp">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc1.webp" alt="ㄱㄴㄷ — view 1" decoding="async" fetchpriority="high">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc2.webp" alt="ㄱㄴㄷ — view 2" decoding="async" loading="lazy">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc3.webp" alt="ㄱㄴㄷ — view 3" decoding="async" loading="lazy">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc4.webp" alt="ㄱㄴㄷ — view 4" decoding="async" loading="lazy">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc5.webp" alt="ㄱㄴㄷ — view 5" decoding="async" loading="lazy">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc6.webp" alt="ㄱㄴㄷ — view 6" decoding="async" loading="lazy">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc7.webp" alt="ㄱㄴㄷ — view 7" decoding="async" loading="lazy">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc8.webp" alt="ㄱㄴㄷ — view 8" decoding="async" loading="lazy">
+      <img src="https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/abc/abc9.webp" alt="ㄱㄴㄷ — view 9" decoding="async" loading="lazy">
     </div>
 
-    <div class="photo-counter">1 / 9</div>
   </section>
+  <div class="photo-counter">1 / 9</div>
 
   <!-- RIGHT: text content -->
   <section class="right-panel">
@@ -131,7 +125,7 @@
     <!-- MODEL -->
     <div class="model-block">
       <model-viewer
-        src="./abc.glb"
+        src="./abc.glb" alt="ㄱㄴㄷ — interactive sculpture"
         camera-controls
         auto-rotate
         exposure="1">

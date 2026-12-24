@@ -1,16 +1,23 @@
-/* =======================================================
-   PAGE INIT
-======================================================= */
-
-window.addEventListener("DOMContentLoaded", () => {
-  // headerLoader가 header를 DOM에 넣은 다음 프레임에 실행
-  requestAnimationFrame(() => {
-    initHeaderScroll();
-  });
-
-  initVideoFade();
-  initImageSlider();
-});
+// Defer the viewer and model until the visitor approaches the artwork.
+const viewer = document.querySelector("model-viewer");
+function loadViewer() {
+  if (customElements.get("model-viewer")) return;
+  import("https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js")
+    .catch(() => {
+      const retry = document.createElement("button");
+      retry.textContent = "Retry loading 3D model";
+      retry.onclick = () => { retry.remove(); loadViewer(); };
+      viewer.replaceChildren(retry);
+    });
+}
+if (viewer && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadViewer();
+  }, { rootMargin: "500px 0px" });
+  observer.observe(viewer);
+} else if (viewer) loadViewer();
 
 /* =======================================================
    HEADER SHOW / HIDE  (scroll up = show, scroll down = hide)
@@ -67,72 +74,48 @@ window.addEventListener("load", () => {
 
 
 
-/* =====================================
-   PHOTO COUNTER (image-based, precise)
-===================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-  const leftPanel = document.querySelector(".left-panel");
-  const images = Array.from(document.querySelectorAll(".image-track img"));
-  const counter = document.querySelector(".photo-counter");
-
-  if (!leftPanel || !counter || images.length === 0) return;
-
-  const total = images.length;
-
-  function updateCounter() {
-    const panelRect = leftPanel.getBoundingClientRect();
-
-    let bestRect = null;
-    let bestVisibleWidth = 0;
-    let bestIndex = 0;
-
-    // 현재 가장 많이 보이는 이미지 찾기
-    images.forEach((img, index) => {
-      const rect = img.getBoundingClientRect();
-
-      const visibleLeft = Math.max(rect.left, panelRect.left);
-      const visibleRight = Math.min(rect.right, panelRect.right);
-      const visibleWidth = Math.max(0, visibleRight - visibleLeft);
-
-      if (visibleWidth > bestVisibleWidth) {
-        bestVisibleWidth = visibleWidth;
-        bestRect = rect;
-        bestIndex = index;
-      }
-    });
-
-    if (!bestRect) return;
-
-    // 텍스트 업데이트
-    counter.textContent = `${bestIndex + 1} / ${total}`;
-
-    // 위치: 현재 이미지 오른쪽 하단
-    const x = bestRect.right - 16;
-    const y = bestRect.bottom - 12;
-
-    counter.style.left = `${x}px`;
-    counter.style.top = `${y}px`;
-
-    // ⭐ left-panel 영역을 벗어나면 숨김
-    if (
-      x < panelRect.left ||
-      x > panelRect.right ||
-      y < panelRect.top ||
-      y > panelRect.bottom
-    ) {
-      counter.style.opacity = "0";
-    } else {
-      counter.style.opacity = "1";
+// Measure once per frame, including after slow image downloads.
+const panel = document.querySelector(".left-panel");
+const images = [...panel.querySelectorAll(".image-track img")];
+const counter = document.querySelector(".photo-counter");
+const mobile = matchMedia("(max-width: 1000px)");
+let pending = false;
+function updateCounter() {
+  pending = false;
+  const bounds = panel.getBoundingClientRect();
+  let best = 0, index = 0, rect;
+  images.forEach((image, i) => {
+    const r = image.getBoundingClientRect();
+    const overlap = Math.min(r.right, bounds.right) - Math.max(r.left, bounds.left);
+    if (overlap > best) {
+      best = overlap;
+      index = i;
+      rect = r;
     }
-  }
-
-  leftPanel.addEventListener("scroll", () => {
-    requestAnimationFrame(updateCounter);
   });
-
-  window.addEventListener("resize", updateCounter);
-
-  // 초기 실행
-  updateCounter();
-});
+  if (!rect) return;
+  const label = `${index + 1} / ${images.length}`;
+  if (counter.textContent !== label) counter.textContent = label;
+  if (mobile.matches) {
+    counter.style.removeProperty("left");
+    counter.style.removeProperty("top");
+  } else {
+    counter.style.left = Math.min(bounds.right, rect.right) - 16 + "px";
+    counter.style.top = rect.bottom - 12 + "px";
+  }
+}
+function schedule() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(updateCounter);
+}
+panel.addEventListener("scroll", schedule, {passive:true});
+window.addEventListener("resize", schedule);
+images.forEach(img => img.addEventListener("load", schedule));
+if ("ResizeObserver" in window) {
+  const observer = new ResizeObserver(schedule);
+  observer.observe(panel);
+  images.forEach(img => observer.observe(img));
+}
+schedule();

@@ -1,16 +1,23 @@
-/* =======================================================
-   PAGE INIT
-======================================================= */
-
-window.addEventListener("DOMContentLoaded", () => {
-  // headerLoader가 header를 DOM에 넣은 다음 프레임에 실행
-  requestAnimationFrame(() => {
-    initHeaderScroll();
-  });
-
-  initVideoFade();
-  initImageSlider();
-});
+// Defer the viewer and model until the visitor approaches the artwork.
+const viewer = document.querySelector("model-viewer");
+function loadViewer() {
+  if (customElements.get("model-viewer")) return;
+  import("https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js")
+    .catch(() => {
+      const retry = document.createElement("button");
+      retry.textContent = "Retry loading 3D model";
+      retry.onclick = () => { retry.remove(); loadViewer(); };
+      viewer.replaceChildren(retry);
+    });
+}
+if (viewer && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadViewer();
+  }, { rootMargin: "500px 0px" });
+  observer.observe(viewer);
+} else if (viewer) loadViewer();
 
 /* =======================================================
    HEADER SHOW / HIDE  (scroll up = show, scroll down = hide)
@@ -116,6 +123,8 @@ const popupRight = document.querySelector(".popup-arrow.right");
 
 /* display img inside stillFrame */
 const displayImg = document.createElement("img");
+displayImg.loading = "lazy";
+displayImg.decoding = "async";
 stillFrame.appendChild(displayImg);
 
 /* ===============================================
@@ -123,6 +132,7 @@ stillFrame.appendChild(displayImg);
 =============================================== */
 
 function renderSlider() {
+  displayImg.alt = `Installation view ${current + 1}`;
   displayImg.src = images[current];
   pageText.textContent = `${current + 1} / ${images.length}`;
 }
@@ -163,7 +173,7 @@ function openPopup() {
 function closePopup() {
   popup.classList.remove("show");
   document.body.classList.remove("popup-open");
-  popupImg.src = "";
+  popupImg.removeAttribute("src");
 }
 
 /* click to open */

@@ -1,127 +1,44 @@
-/* =======================================================
-   PAGE INIT
-======================================================= */
+(() => {
+  'use strict';
 
-window.addEventListener("DOMContentLoaded", () => {
-  // headerLoader가 header를 DOM에 넣은 다음 프레임에 실행
-  requestAnimationFrame(() => {
-    initHeaderScroll();
-  });
-
-  initVideoFade();
-  initImageSlider();
-});
-
-/* =======================================================
-   HEADER SHOW / HIDE  (scroll up = show, scroll down = hide)
-======================================================= */
-
-window.addEventListener("load", () => {
-  // headerLoader로 include된 헤더 잡기
-  const header =
-    document.querySelector("header.pp-header") ||
-    document.querySelector(".pp-header") ||
-    document.querySelector("header");
-  const listToggle = document.querySelector(".list-toggle");
-
-  if (!header) return;
-
-  function applyHidden(isHidden) {
-    if (isHidden) {
-      header.classList.add("header-hidden");
-      if (listToggle) listToggle.classList.add("header-hidden");
-    } else {
-      header.classList.remove("header-hidden");
-      if (listToggle) listToggle.classList.remove("header-hidden");
-    }
+  // Works even when the shared header is inserted after page initialization.
+  let lastY = Math.max(0, window.scrollY);
+  function hideHeader(hidden) {
+    document.body.classList.toggle('ey-scrolled-down', hidden);
   }
-
-  let lastY = window.scrollY;
-
-  // 첫 로딩 시 상태
-  if (window.scrollY > 10) applyHidden(true);
-  else applyHidden(false);
-
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-
-    // 맨 위 근처면 항상 보이게
-    if (y < 10) {
-      applyHidden(false);
-      lastY = y;
-      return;
-    }
-
-    // 스크롤 방향에 따라 토글
-    if (y < lastY - 2) {
-      // 위로 스크롤 = 보이기
-      applyHidden(false);
-    } else if (y > lastY + 2) {
-      // 아래로 스크롤 = 숨기기
-      applyHidden(true);
-    }
-
+  hideHeader(lastY > 10);
+  window.addEventListener('scroll', () => {
+    const y = Math.max(0, window.scrollY);
+    if (y > 10 && Math.abs(y - lastY) < 3) return;
+    hideHeader(y > 10 && y > lastY);
     lastY = y;
-  });
-});
+  }, { passive: true });
 
-const EY13_URL =
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/egyptian-yuldong/EY13.webp";
+  const strip = document.getElementById('eyTickerInner');
+  if (!strip) return;
 
-function buildTicker() {
-  const inner = document.getElementById("eyTickerInner");
-  if (!inner) return;
+  const speed = 20; // 패턴 이동 속도 (px/초)
+  const image = new Image();
+  image.onload = () => {
+    const aspect = image.naturalWidth / image.naturalHeight;
+    if (!Number.isFinite(aspect) || aspect <= 0) return;
 
-  inner.innerHTML = "";
-  inner.classList.remove("is-running");
+    const resize = () => {
+      const height = strip.parentElement.clientHeight;
+      if (!height) return;
+      const width = Math.max(1, Math.round(height * aspect));
+      strip.style.setProperty('--tile', width + 'px');
+      strip.style.setProperty('--period', width / speed + 's');
+    };
 
-  const ticker = inner.parentElement;
-  const tickerW = ticker.getBoundingClientRect().width;
-  const tickerH = ticker.getBoundingClientRect().height;
-
-  // Pattern image height matches ticker height
-  // Create enough items to cover at least 2x width, then duplicate for seamless 50% loop
-  const tempImg = new Image();
-  tempImg.src = EY13_URL;
-
-  tempImg.onload = () => {
-    const aspect = tempImg.naturalWidth / tempImg.naturalHeight;
-    const itemW = Math.ceil(tickerH * aspect);
-
-    // How many items needed to cover one full track width
-    const itemsForOneTrack = Math.max(2, Math.ceil(tickerW / itemW) + 2);
-
-    // Build two identical tracks back to back
-    const totalItems = itemsForOneTrack * 2;
-
-    for (let i = 0; i < totalItems; i++) {
-      const img = document.createElement("img");
-      img.src = EY13_URL;
-      img.alt = "";
-      img.className = "ey-ticker-item";
-      img.style.height = "100%";
-      img.style.width = `${itemW}px`;
-      inner.appendChild(img);
+    resize();
+    strip.style.backgroundImage = 'url("' + image.src + '")';
+    strip.classList.add('is-running');
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resize).observe(strip.parentElement);
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
     }
-
-    // Set duration based on total pixel distance so it feels consistent across screens
-    const oneTrackDistance = itemsForOneTrack * itemW; // px
-    const pxPerSec = 20; // speed
-    const duration = Math.max(22, oneTrackDistance / pxPerSec);
-
-    inner.style.animationDuration = `${duration}s`;
-    inner.classList.add("is-running");
   };
-
-  tempImg.onerror = () => {
-    // If image fails, just stop silently
-  };
-}
-
-window.addEventListener("load", buildTicker);
-
-let resizeTimer = null;
-window.addEventListener("resize", () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(buildTicker, 200);
-});
+  image.src = 'https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/egyptian-yuldong/EY13.webp';
+})();
