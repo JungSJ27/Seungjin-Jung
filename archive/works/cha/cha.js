@@ -7,7 +7,7 @@ const BASE = "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/cha/";
 const patterns = Array.from({ length: 18 }, (_, i) => ({ id: i + 1 }));
 
 function imgUrl(id){
-  return `${BASE}cha${id}.png`;
+  return `${BASE}cha${id}.webp`;
 }
 
 /* ===============================

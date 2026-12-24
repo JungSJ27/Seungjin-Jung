@@ -71,16 +71,16 @@ window.addEventListener("load", () => {
 ======================================================= */
 
 const images = [
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_1790.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_1791.JPG",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9778.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9781.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9860.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9861.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9862.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9875.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9881.png",
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9886.png"
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_1790.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_1791.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9778.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9781.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9860.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9861.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9862.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9875.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9881.webp",
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/butterfly-trap/IMG_9886.webp"
 ];
 
 

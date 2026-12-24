@@ -190,8 +190,8 @@
     "password": "1234",
     "featured": false,
     "themeColor": "#0a1322",
-    "thumb": { "src": "./secass2/Thumbnail_Mong.webp", "alt": "Desenlace in NYC thumbnail" },
-    "image": "/archive/secass2/Thumbnail_Mong.webp",
+    "thumb": { "src": "./secass2/Thumbnail_dnyc.webp", "alt": "Desenlace in NYC thumbnail" },
+    "image": "/archive/secass2/Thumbnail_dnyc.webp",
     "hero": { "src": "", "alt": "", "ratio": "" },
     "assets": [
       { "type": "image", "src": "", "alt": "" },

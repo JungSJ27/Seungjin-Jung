@@ -151,11 +151,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const heroTrack = document.getElementById("hero-track");
   const HERO_ITEMS = [
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/sea.jpg",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/fish.jpg",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/bubble.jpg",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/seaflower.jpg",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/coral.jpg"
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/sea.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/fish.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/bubble.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/seaflower.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/coral.webp"
   ];
 
   if (heroTrack) {
@@ -183,11 +183,11 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================================= */
 
   const stillSources = [
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/allinone.jpg",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_7878.png",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_7876.png",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_7879.png",
-    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_8024.png"
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/allinone.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_7878.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_7876.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_7879.webp",
+    "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/all-in-one/IMG_8024.webp"
   ];
 
   const stillFrame = document.querySelector(".still-frame");

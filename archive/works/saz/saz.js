@@ -29,7 +29,7 @@ const patterns = [
 ];
 
 function imgUrl(id){
-  return `${BASE}saz${id}.png`;
+  return `${BASE}saz${id}.webp`;
 }
 
 function clampIndex(i){

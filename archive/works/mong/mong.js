@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
       fig.className = "mong-tile";
 
       const img = document.createElement("img");
-      img.src = `${BASE_URL}mong${i}.png`;
+      img.src = `${BASE_URL}mong${i}.webp`;
       img.alt = `Mong pattern ${i}`;
       img.loading = "lazy";
       img.decoding = "async";

@@ -66,7 +66,7 @@ window.addEventListener("load", () => {
 });
 
 const EY13_URL =
-  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/egyptian-yuldong/EY13.png";
+  "https://pub-7ab3678ff1cb45fd9bc95ef16f0d8b39.r2.dev/archive/egyptian-yuldong/EY13.webp";
 
 function buildTicker() {
   const inner = document.getElementById("eyTickerInner");
