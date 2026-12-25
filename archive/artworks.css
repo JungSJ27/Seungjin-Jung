@@ -86,12 +86,22 @@ html, body{ min-height:100%; background:var(--bg); }
 body{ margin:0; color:var(--ink); }
 
 /* ========== Page container ========== */
+/* 첫 화면 여백은 고정하고 스크롤 시에만 실제 헤더 높이를 사용 */
+body[data-page="artworks"] { --archive-header-space: 57px; }
+@media (max-width:430px) {
+  body[data-page="artworks"] { --archive-header-space: 63px; }
+}
+/* 헤더가 늦거나 실패해도 0.7초 뒤에는 본문을 표시 */
+@keyframes archiveWait { from {visibility:hidden} to {visibility:visible} }
+body[data-page="artworks"] > [data-include="header"]:not(:has(header)) ~ main.s2 {
+  animation: archiveWait .7s steps(1,end);
+}
 .s2{
   width: clamp(320px, 90vw, 3000px);   
   padding-inline: min(3vw, 32px);      /* 좌우 여백(가터) */
   margin-inline: auto;
 
-  padding-top: calc(var(--header-h,56px) + 30px);
+  padding-top: calc(var(--archive-header-space,56px) + 30px);
   padding-bottom: 20px;
 }
 
@@ -102,7 +112,7 @@ body{ margin:0; color:var(--ink); }
   gap: var(--filter-gap);
   align-items: center;
   position: sticky;
-  top: var(--header-h, 56px);
+  top: var(--header-h, var(--archive-header-space, 56px));
   z-index: 10;
   margin-bottom: var(--toolbar-bottom);
   background: var(--toolbar-bg);
@@ -209,6 +219,13 @@ body{ margin:0; color:var(--ink); }
 }
 
 /* ========== Grid ========== */
+/* 공통 section:first-of-type의 여백을 유지하되 재측정과 분리 */
+#grid.s2__grid {
+  padding-top: calc(var(--archive-header-space, 56px) + 12px);
+}
+@media (max-width:900px) {
+  #grid.s2__grid { padding-top: calc(var(--archive-header-space, 56px) + 8px); }
+}
 .s2__grid{
   display:grid;
   column-gap:var(--gap-x);
@@ -295,8 +312,10 @@ body{ margin:0; color:var(--ink); }
 }
 
 /* ========== Appear animation ========== */
-@keyframes floatIn{ from{opacity:0; transform:translateY(6px) scale(.995);} to{opacity:1; transform:translateY(0) scale(1);} }
-.card--enter{ animation: floatIn .45s ease both; animation-delay: calc(var(--i,0) * 40ms); }
+@keyframes archiveFade { from {opacity:0} to {opacity:1} }
+@media (prefers-reduced-motion: no-preference) {
+  .card--enter { animation: archiveFade .28s ease backwards; animation-delay: min(120ms, calc(var(--i,0) * 24ms)); }
+}
 
 /* ========== Badge ========== */
 .featured-badge{
